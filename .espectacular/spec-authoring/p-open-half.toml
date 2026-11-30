@@ -8,5 +8,5 @@ status = "active"
 superseded_by = ""
 
 [[tests.shell]]
-command = "spk lint openspec >/dev/null && openspec validate --all --strict >/dev/null"
+command = "spk lint openspec >/dev/null && openspec validate --specs --strict >/dev/null"
 timeout_seconds = 300

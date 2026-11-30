@@ -7,5 +7,5 @@ status = "active"
 superseded_by = ""
 
 [[tests.cargo]]
-flags = "vitest_batches_without_batch_config"
+flags = "batched_vitest_bindings_spawn_one_invocation"
 timeout_seconds = 120
