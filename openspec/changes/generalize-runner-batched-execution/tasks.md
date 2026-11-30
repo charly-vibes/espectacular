@@ -24,13 +24,13 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 3. Composition
 
-- [ ] 3.1 RED: failing tests for `plan()` reading `BatchComposition` — regex
+- [x] 3.1 RED: failing tests for `plan()` reading `BatchComposition` — regex
       join argv byte-identical to today's vitest argv; positional and repeat
       join argv shapes; reporter flag from config; max-entry timeout
       unchanged (covers `P-batch-configured` composition, `C-batch-timeout`)
-- [ ] 3.2 GREEN: implement the three join styles + built-in vitest default in
+- [x] 3.2 GREEN: implement the three join styles + built-in vitest default in
       `src/batching/execute.rs`
-- [ ] 3.3 RED→GREEN: positional-join attribution re-matches tokens
+- [x] 3.3 RED→GREEN: positional-join attribution re-matches tokens
       regex-escaped (covers `C-batch-attribution` for non-regex joins)
 
 ## 4. End-to-end gate scenarios

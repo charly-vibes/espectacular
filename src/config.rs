@@ -177,6 +177,9 @@ impl ConfigFile for Config {
         for (name, argv) in &self.runners {
             validate::runner(name, argv, &mut results);
         }
+        for (name, composition) in &self.batch {
+            validate::batch_composition(name, composition, &mut results);
+        }
         if self.lint.max_and_steps == 0 {
             results.push(ConfigValidation::error(
                 "lint.max_and_steps",

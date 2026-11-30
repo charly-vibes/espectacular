@@ -1,14 +1,19 @@
 //! Batch eligibility: which bindings may join one batched invocation.
 //!
-//! Purpose: admit only scenario-scoped vitest bindings whose pattern ah can
-//! also re-match against structured output, so attribution never has to give
-//! up on a binding that the batched run itself accepted.
+//! Purpose: admit only scenario-scoped bindings whose flags are exactly one
+//! selection token under their runner's declared batch composition
+//! (`[batch.<name>]`, with vitest's built-in default for unconfigured
+//! corpora), so attribution never has to give up on a binding that the
+//! batched run itself accepted.
 //!
-//! Responsibilities: recognize exactly `--testNamePattern=<regex>` flags and
-//! reject patterns carrying regex constructs the Rust engine cannot compile.
+//! Responsibilities: recognize `selection + token` flags for all three join
+//! styles, reject empty tokens and multi-flag strings on literal joins, and
+//! reject regex-join patterns carrying constructs the Rust engine cannot
+//! compile.
 //!
-//! Rationale: a false positive costs only a per-binding spawn, a false
-//! negative would break attribution (design eligibility guard).
+//! Rationale: correctness never depends on the guard — a false admit
+//! surfaces as an attribution fallback and a false reject as a per-binding
+//! spawn; every guard error only costs an extra per-binding run.
 
 use crate::config::{BatchComposition, JoinStyle};
 use crate::contracts::TestEntry;
@@ -18,7 +23,7 @@ use crate::contracts::TestEntry;
 /// batch composition.
 #[derive(Debug, Clone)]
 pub(crate) struct BatchableBinding {
-    pub pattern: String,
+    pub token: String,
     pub entry: TestEntry,
 }
 
@@ -32,9 +37,9 @@ pub(crate) struct BatchableBinding {
 /// For literal joins (repeat, positional) the token is one argv value, so a
 /// token containing whitespace — a second flag or a malformed selector — is
 /// not a single selection token; for regex joins a whitespace is just part
-/// of the pattern and stays batchable, as before this change. A false
-/// positive costs only a per-binding spawn; a false negative would break
-/// attribution.
+/// of the pattern and stays batchable, as before this change. Correctness
+/// never depends on the guard: a false admit surfaces as an attribution
+/// fallback, a false reject as a per-binding spawn.
 pub(crate) fn batchable(entry: &TestEntry, composition: &BatchComposition) -> Option<String> {
     let flags = entry.flags.as_deref()?;
     let token = if composition.selection.is_empty() {
@@ -252,6 +257,26 @@ mod tests {
         assert_eq!(
             batchable(&entry(Some("--testNamePattern=foo bar")), &regex).unwrap(),
             "foo bar"
+        );
+    }
+
+    // eo0 ro5u LOW-5: the whitespace rule covers unicode whitespace and
+    // trailing whitespace too; a single space-delimited token stays
+    // batchable; multi-byte UTF-8 strips safely on char boundaries.
+    #[test]
+    fn batchable_literal_token_edges() {
+        let repeat_space = composition("--var ", JoinStyle::Repeat);
+        let repeat_nbsp = composition("--var\u{a0}", JoinStyle::Repeat);
+        let regex = composition("--testNamePattern=", JoinStyle::Regex);
+
+        assert_eq!(
+            batchable(&entry(Some("--var ns_a")), &repeat_space).unwrap(),
+            "ns_a"
+        );
+        assert!(batchable(&entry(Some("--var\u{a0}ns_a ")), &repeat_nbsp).is_none());
+        assert_eq!(
+            batchable(&entry(Some("--testNamePattern=p_é")), &regex).unwrap(),
+            "p_é"
         );
     }
 

@@ -53,7 +53,7 @@ fn run_batched_invocation(
         .iter()
         .map(|(_, binding)| binding.clone())
         .collect();
-    let verdicts = batching::run_batch(repo_root, cfg, &bindings);
+    let verdicts = batching::run_batch(repo_root, cfg, "vitest", &bindings);
     let batchable = std::mem::take(&mut run.batchable);
     for ((scenario_index, binding), verdict) in batchable.into_iter().zip(verdicts) {
         let scenario = &sorted_scenarios[scenario_index].scenario;

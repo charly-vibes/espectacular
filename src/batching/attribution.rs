@@ -12,6 +12,7 @@
 //! C-batch-matched-zero), so attribution — not the exit code — decides.
 
 use super::{BatchableBinding, MAX_PARSE_BYTES};
+use crate::config::JoinStyle;
 use crate::runner::TestResult;
 use regex::Regex;
 use serde::Deserialize;
@@ -44,6 +45,7 @@ pub(super) fn attribute(
     result: &TestResult,
     stdout: &str,
     repo_root: &Path,
+    join: JoinStyle,
 ) -> Option<Vec<BatchedVerdict>> {
     let report = parse_report(stdout, repo_root)?;
     let assertions: Vec<&VitestAssertion> = report
@@ -54,7 +56,7 @@ pub(super) fn attribute(
     Some(
         bindings
             .iter()
-            .map(|binding| verdict_for(binding, &assertions, result))
+            .map(|binding| verdict_for(binding, &assertions, result, join))
             .collect(),
     )
 }
@@ -68,13 +70,26 @@ fn parse_report(stdout: &str, repo_root: &Path) -> Option<VitestReport> {
     }
 }
 
-/// Classify one binding against the parsed assertions.
+/// Classify one binding against the parsed assertions. Regex-join tokens
+/// re-match as patterns; literal-join tokens (repeat, positional) re-match
+/// regex-escaped (generalize-runner-batched-execution task 3.3), so a
+/// metacharacter in a node id cannot match a different test name.
 fn verdict_for(
     binding: &BatchableBinding,
     assertions: &[&VitestAssertion],
     result: &TestResult,
+    join: JoinStyle,
 ) -> BatchedVerdict {
-    let re = match Regex::new(&format!("(?:{})", binding.pattern)) {
+    let rematch = match join {
+        JoinStyle::Regex => format!("(?:{})", binding.token),
+        // Literal tokens (repeat, positional) re-match regex-escaped so
+        // metacharacters in a node id or selector cannot match a different
+        // test name (task 3.3, design D3).
+        JoinStyle::Repeat | JoinStyle::Positional => {
+            format!("(?:{})", regex::escape(&binding.token))
+        }
+    };
+    let re = match Regex::new(&rematch) {
         // The batched invocation already matched with the JS engine; if the
         // Rust engine cannot compile the same pattern the attribution view is
         // incomplete → per-binding fallback.
@@ -167,6 +182,7 @@ struct VitestAssertion {
 mod tests {
     use super::{attribute, BatchedVerdict};
     use crate::batching::test_support::{batch_result, entry_with_pattern, report_json};
+    use crate::config::JoinStyle;
     use std::path::Path;
 
     // C-batch-attribution: every matched test passed → passed.
@@ -175,8 +191,14 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_a"), entry_with_pattern("p_b")];
         let stdout = report_json(&[("p_a", "passed"), ("p_b", "passed")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(0)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::Passed));
         assert!(matches!(verdicts[1], BatchedVerdict::Passed));
@@ -188,8 +210,14 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_a")];
         let stdout = report_json(&[("p_a one", "passed"), ("p_a two", "failed")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(1)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(1)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::TestFailing(_)));
     }
@@ -201,10 +229,89 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_missing")];
         let stdout = report_json(&[("p_a", "passed")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(0)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
+    }
+
+    // ---- generalize-runner-batched-execution task 3.3 ----
+    // (C-batch-attribution for non-regex joins): repeat/positional tokens are
+    // literals and re-match regex-ESCAPED — a metacharacter in a node id
+    // cannot match a differently-named test (which would be a false pass),
+    // and a literal match still attributes normally.
+
+    // `p.a` unescaped matches `pXa`; escaped, it matches only the literal
+    // name — which the report does not contain, so no-tests-ran despite the
+    // batched exit code zero.
+    #[test]
+    fn attribution_regex_escapes_positional_tokens() {
+        let bindings = vec![entry_with_pattern("p.a")];
+        let stdout = report_json(&[("pXa", "passed")]);
+
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Positional,
+        )
+        .unwrap();
+
+        assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
+    }
+
+    // Same guard for repeat joins: `p+a` must not match the differently
+    // named `paXa` (unescaped, `p+` greedily consumes it — a false pass).
+    #[test]
+    fn attribution_regex_escapes_repeat_tokens() {
+        let bindings = vec![entry_with_pattern("p+a")];
+        let stdout = report_json(&[("paXa", "passed")]);
+
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Repeat,
+        )
+        .unwrap();
+
+        assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
+    }
+
+    // Escaped tokens still match their literal names and carry verdicts.
+    #[test]
+    fn escaped_literal_tokens_still_attribute_verdicts() {
+        let failing = vec![entry_with_pattern("ns::a")];
+        let failing_stdout = report_json(&[("ns::a", "failed")]);
+        let verdicts = attribute(
+            &failing,
+            &batch_result(Some(1)),
+            &failing_stdout,
+            Path::new("."),
+            JoinStyle::Positional,
+        )
+        .unwrap();
+        assert!(matches!(verdicts[0], BatchedVerdict::TestFailing(_)));
+
+        let passing = vec![entry_with_pattern("ns::b")];
+        let passing_stdout = report_json(&[("ns::b", "passed")]);
+        let verdicts = attribute(
+            &passing,
+            &batch_result(Some(0)),
+            &passing_stdout,
+            Path::new("."),
+            JoinStyle::Repeat,
+        )
+        .unwrap();
+        assert!(matches!(verdicts[0], BatchedVerdict::Passed));
     }
 
     // C-batch-attribution: skipped/pending/todo matched → no-tests-ran
@@ -214,8 +321,14 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_a")];
         let stdout = report_json(&[("p_a", "skipped")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(0)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
     }
@@ -226,8 +339,14 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_a")];
         let stdout = report_json(&[("p_a one", "skipped"), ("p_a two", "failed")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(1)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(1)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::TestFailing(_)));
     }
@@ -241,6 +360,7 @@ mod tests {
             &batch_result(Some(0)),
             "not json",
             Path::new("."),
+            JoinStyle::Regex,
         );
         assert!(verdicts.is_none());
     }
@@ -259,7 +379,14 @@ mod tests {
         );
         let bindings = vec![entry_with_pattern("p_a")];
 
-        let verdicts = attribute(&bindings, &batch_result(Some(0)), &stdout, dir.path()).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            dir.path(),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::Passed));
     }
@@ -279,7 +406,14 @@ mod tests {
         let stdout = "JSON report written to target/report.json";
         let bindings = vec![entry_with_pattern("p_a")];
 
-        let verdicts = attribute(&bindings, &batch_result(Some(0)), stdout, dir.path()).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            stdout,
+            dir.path(),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::Passed));
     }
@@ -294,7 +428,13 @@ mod tests {
         let stdout = format!("JSON report written to {}", report_path.display());
         let bindings = vec![entry_with_pattern("p_a")];
 
-        let verdicts = attribute(&bindings, &batch_result(Some(0)), &stdout, dir.path());
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            dir.path(),
+            JoinStyle::Regex,
+        );
 
         assert!(verdicts.is_none());
     }
@@ -308,6 +448,7 @@ mod tests {
             &batch_result(Some(0)),
             "build failed\nexit 2",
             Path::new("."),
+            JoinStyle::Regex,
         );
         assert!(verdicts.is_none());
     }
@@ -318,8 +459,14 @@ mod tests {
         let bindings = vec![entry_with_pattern("p_a"), entry_with_pattern("p_(?=b)")];
         let stdout = report_json(&[("p_b", "passed")]);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(0)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
         assert!(matches!(
@@ -342,8 +489,14 @@ mod tests {
         );
         assert!(stdout.len() > 8 * 1024);
 
-        let verdicts =
-            attribute(&bindings, &batch_result(Some(0)), &stdout, Path::new(".")).unwrap();
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Regex,
+        )
+        .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::Passed));
     }

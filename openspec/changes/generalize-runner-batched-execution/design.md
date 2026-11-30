@@ -79,7 +79,9 @@ need positional — shipping only `regex` would reopen this ticket immediately.
 Option<Token>`: flags must be exactly `selection_prefix + token` with a
 non-empty token; the JS-only guard runs only for `join = "regex"`. Bindings
 still group by their `tests.<type>` key; the threshold stays 8 per runner
-type. False-negative cost stays one per-binding spawn (unchanged trade-off).
+type. Correctness never depends on the guard: a false admit surfaces as an
+attribution fallback, a false reject as a per-binding spawn — every guard
+error only costs an extra per-binding run.
 
 ### D5 — Structured-output contract made explicit
 

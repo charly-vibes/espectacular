@@ -166,6 +166,18 @@ fn run_scenario(
     }
 }
 
+/// plan() still composes vitest argv only; other runners join the batched
+/// path once execute reads BatchComposition
+/// (generalize-runner-batched-execution tasks 3.2/4.5). for_runner's None
+/// for unconfigured non-vitest runners encodes the gate — no panic path.
+fn batchable_token(cfg: &config::Config, test_type: &str, entry: &TestEntry) -> Option<String> {
+    if test_type != "vitest" {
+        return None;
+    }
+    let composition = config::BatchComposition::for_runner(cfg, test_type)?;
+    batching::batchable(entry, &composition)
+}
+
 /// Dispatch one binding: prune it, batch it, or execute it by test type.
 #[allow(clippy::too_many_arguments)]
 fn run_binding(
@@ -183,22 +195,15 @@ fn run_binding(
         run.testaruda_pruned += 1;
         return;
     }
-    if test_type == "vitest" {
-        // plan() still composes vitest argv only; other runners join the
-        // batched path once execute reads BatchComposition
-        // (generalize-runner-batched-execution tasks 3.2/4.5).
-        let composition = config::BatchComposition::for_runner(cfg, test_type)
-            .expect("vitest always has a built-in batch composition");
-        if let Some(pattern) = batching::batchable(entry, &composition) {
-            run.batchable.push((
-                scenario_index,
-                batching::BatchableBinding {
-                    pattern,
-                    entry: entry.clone(),
-                },
-            ));
-            return;
-        }
+    if let Some(token) = batchable_token(cfg, test_type, entry) {
+        run.batchable.push((
+            scenario_index,
+            batching::BatchableBinding {
+                token,
+                entry: entry.clone(),
+            },
+        ));
+        return;
     }
     match test_type {
         "custom" => run_custom_binding(repo_root, cfg, specs_root, scenario, entry, run),
