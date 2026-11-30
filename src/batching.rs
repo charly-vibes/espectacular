@@ -24,7 +24,7 @@ mod eligibility;
 mod execute;
 
 pub(crate) use attribution::BatchedVerdict;
-pub(crate) use eligibility::{batchable_pattern, BatchableBinding};
+pub(crate) use eligibility::{batchable, BatchableBinding};
 pub(crate) use execute::run_batch;
 
 /// Bindings at or below this count keep per-binding spawns; above it, one

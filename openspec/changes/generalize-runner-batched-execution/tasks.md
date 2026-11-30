@@ -13,13 +13,13 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 2. Eligibility generalization
 
-- [ ] 2.1 RED: failing tests for `batchable(entry, composition)` — single
+- [x] 2.1 RED: failing tests for `batchable(entry, composition)` — single
       selection token per prefix for all three join styles; empty token and
       non-token flags rejected; JS-only regex guard applies only to
       `join = "regex"` (covers `C-batch-threshold`, `C-unbatched-unchanged`
       eligibility clauses)
-- [ ] 2.2 GREEN: generalize `src/batching/eligibility.rs`
-- [ ] 2.3 REFACTOR: fold the vitest-specific tests into the built-in-default
+- [x] 2.2 GREEN: generalize `src/batching/eligibility.rs`
+- [x] 2.3 REFACTOR: fold the vitest-specific tests into the built-in-default
       path (D2)
 
 ## 3. Composition

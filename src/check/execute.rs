@@ -184,7 +184,12 @@ fn run_binding(
         return;
     }
     if test_type == "vitest" {
-        if let Some(pattern) = batching::batchable_pattern(entry) {
+        // plan() still composes vitest argv only; other runners join the
+        // batched path once execute reads BatchComposition
+        // (generalize-runner-batched-execution tasks 3.2/4.5).
+        let composition = config::BatchComposition::for_runner(cfg, test_type)
+            .expect("vitest always has a built-in batch composition");
+        if let Some(pattern) = batching::batchable(entry, &composition) {
             run.batchable.push((
                 scenario_index,
                 batching::BatchableBinding {

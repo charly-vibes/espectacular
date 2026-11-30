@@ -69,6 +69,32 @@ pub struct BatchComposition {
     pub reporter: String,
 }
 
+impl BatchComposition {
+    /// Vitest's built-in composition (generalize-runner-batched-execution
+    /// design D2): today's hardcoded `--testNamePattern`/`regex`/`json`
+    /// shape, so existing corpora batch vitest with zero config. A
+    /// documented legacy shim — a future deprecation cycle can require
+    /// explicit config.
+    pub(crate) fn vitest_default() -> BatchComposition {
+        BatchComposition {
+            selection: "--testNamePattern=".to_string(),
+            join: JoinStyle::Regex,
+            reporter: "--reporter=json".to_string(),
+        }
+    }
+
+    /// The composition for one runner: its `[batch.<name>]` section when
+    /// declared, else vitest's built-in default; other unconfigured runners
+    /// get None and never batch.
+    pub(crate) fn for_runner(config: &Config, name: &str) -> Option<BatchComposition> {
+        config
+            .batch
+            .get(name)
+            .cloned()
+            .or_else(|| (name == "vitest").then(Self::vitest_default))
+    }
+}
+
 /// Spec-lint settings (`[lint]` table). All keys optional; defaults keep
 /// existing configs valid — lint is additive and advisory.
 #[derive(Debug, Clone, Deserialize, Serialize)]
