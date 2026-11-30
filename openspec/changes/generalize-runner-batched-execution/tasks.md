@@ -52,16 +52,16 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 5. Contract correspondence
 
-- [ ] 5.1 Refresh contract TOMLs for the new/modified gate scenarios via
+- [x] 5.1 Refresh contract TOMLs for the new/modified gate scenarios via
       `ah sync`; commit the refreshed `.espectacular/gate/*.toml`
 - [ ] 5.2 `ah check --changes generalize-runner-batched-execution --run-tests`
       green (all batch scenarios pass unchanged)
 
 ## 6. Docs
 
-- [ ] 6.1 Document the `[batch.<name>]` surface and the jest-compatible
+- [x] 6.1 Document the `[batch.<name>]` surface and the jest-compatible
       structured-output contract (schema + allowed `status` values) in
       README/config docs (covers D5)
-- [ ] 6.2 Smoke-verify the declared join semantics against one real runner
+- [x] 6.2 Smoke-verify the declared join semantics against one real runner
       (config-author responsibility: under-selection manifests as
       matched-zero false failures, never false passes)
