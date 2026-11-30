@@ -56,6 +56,7 @@ mod tests {
                 specs: "openspec/specs".to_string(),
                 changes: "openspec/changes".to_string(),
             },
+            batch: HashMap::new(),
             runners: HashMap::from([
                 (
                     "pbt".to_string(),

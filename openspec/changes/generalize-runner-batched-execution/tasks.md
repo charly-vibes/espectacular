@@ -5,11 +5,11 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 1. Config parsing
 
-- [ ] 1.1 RED: failing tests for `runners.batch.<name>` parsing — typed
+- [x] 1.1 RED: failing tests for `[batch.<name>]` parsing — typed
       `BatchComposition` (selection prefix, join enum, reporter flag), unknown
       `join` value rejected structurally (covers `C-batch-configured`)
-- [ ] 1.2 GREEN: implement parsing + validation in `src/config.rs`
-- [ ] 1.3 REFACTOR: extract shared fixtures if the test shapes repeat
+- [x] 1.2 GREEN: implement parsing + validation in `src/config.rs`
+- [x] 1.3 REFACTOR: extract shared fixtures if the test shapes repeat
 
 ## 2. Eligibility generalization
 
@@ -40,11 +40,11 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
       per-contract attribution incl. matched-zero and fallback re-run
       (covers "Configured non-vitest runner batches", "Matched-zero batched
       contract still fails", "Batch fallback re-runs per binding")
-- [ ] 4.2 RED: vitest corpus with no `runners.batch` section batches as
+- [ ] 4.2 RED: vitest corpus with no `[batch]` section batches as
       before (covers "Vitest batches without batch config")
 - [ ] 4.3 RED: cargo/shell corpus with no batch config stays byte-identical
       (covers "Unbatched runners unchanged")
-- [ ] 4.4 RED→GREEN: explicit `runners.batch.vitest` override composes per
+- [ ] 4.4 RED→GREEN: explicit `[batch.vitest]` override composes per
       the section, not the built-in default (covers "Explicit vitest batch
       config overrides the built-in default")
 - [ ] 4.5 GREEN: wire eligibility → execute through config in
@@ -59,7 +59,7 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 6. Docs
 
-- [ ] 6.1 Document the `runners.batch` surface and the jest-compatible
+- [ ] 6.1 Document the `[batch.<name>]` surface and the jest-compatible
       structured-output contract (schema + allowed `status` values) in
       README/config docs (covers D5)
 - [ ] 6.2 Smoke-verify the declared join semantics against one real runner

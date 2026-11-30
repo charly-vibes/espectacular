@@ -28,23 +28,27 @@ matched-zero, fallback, and timeout are already runner-agnostic.
 
 ## Decisions
 
-### D1 — Config surface: `runners.batch.<name>` table
+### D1 — Config surface: `[batch.<name>]` table
 
 ```toml
 [runners]
 vitest = ["npx", "vitest", "run"]
 
-[runners.batch.vitest]        # optional; overrides the built-in default
+[batch.vitest]        # optional; overrides the built-in default
 selection = "--testNamePattern="
 join = "regex"                # regex | repeat | positional
 reporter = "--reporter=json"
 ```
 
-Rejected: a top-level `[batch]` table (composition belongs beside the runner
-it composes) and flat keys on `runners.<name>` (impossible — runner values
-are argv arrays). Parsed into a typed `BatchComposition { selection, join,
-reporter }`; an unknown `join` value fails structurally at config load, like
-other malformed config.
+Amended during implementation (eo0 cycle 1 RED): the originally proposed
+`[runners.batch.<name>]` literal is not deserializable — TOML nests
+`[runners.batch]` *inside* the `runners` table, so `batch` would parse as a
+runner name and collide with the argv map (`HashMap<String, Vec<String>>`).
+A top-level `[batch]` table is additive (no reserved runner names, `ah
+doctor --enable` writes stay simple) and keeps composition in the same file
+beside the runners it composes. Parsed into a typed
+`BatchComposition { selection, join, reporter }`; an unknown `join` value
+fails structurally at config load, like other malformed config.
 
 ### D2 — Built-in vitest default keeps today's behavior
 

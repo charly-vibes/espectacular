@@ -54,6 +54,7 @@ pub(crate) mod test_support {
                 specs: "openspec/specs".to_string(),
                 changes: "openspec/changes".to_string(),
             },
+            batch: HashMap::new(),
             runners: HashMap::from([(
                 "vitest".to_string(),
                 vec!["/bin/sh".to_string(), "vitest.sh".to_string()],
@@ -106,6 +107,7 @@ pub(crate) mod test_support {
                 specs: "openspec/specs".to_string(),
                 changes: "openspec/changes".to_string(),
             },
+            batch: HashMap::new(),
             runners: HashMap::from([(
                 "vitest".to_string(),
                 vec!["/bin/sh".to_string(), helper.to_str().unwrap().to_string()],

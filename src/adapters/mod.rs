@@ -101,6 +101,7 @@ mod tests {
             argv.into_iter().map(str::to_string).collect(),
         );
         Config {
+            batch: HashMap::new(),
             tool_version: "0.1.0".to_string(),
             paths: Paths {
                 specs: "openspec/specs".to_string(),
@@ -144,6 +145,7 @@ mod tests {
 
     fn empty_config() -> Config {
         Config {
+            batch: HashMap::new(),
             tool_version: "0.1.0".to_string(),
             paths: Paths {
                 specs: "openspec/specs".to_string(),

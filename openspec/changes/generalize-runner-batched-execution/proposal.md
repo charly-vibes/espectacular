@@ -26,7 +26,7 @@ eligibility is hardwired to vitest (`src/batching/eligibility.rs` admits only
   — e.g. clojure ns/var, pytest node ids, cargo libtest filters — as declared
   by the runner's batch config.
 - Carry batch composition per runner in `.espectacular/config.toml`
-  (`runners.batch.<name>`: selection-flag prefix, join style, structured
+  (`[batch.<name>]`: selection-flag prefix, join style, structured
   reporter flag) so `execute.rs` stops hardcoding the vitest argv. Vitest
   batching keeps working unchanged for repos without the new config section
   via a built-in default (no deprecation cycle needed).

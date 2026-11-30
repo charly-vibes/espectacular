@@ -8,6 +8,7 @@ fn config_implements_config_file() {
     // Compile-time proof of adoption: Config: genesis::config::ConfigFile.
     fn _accept<T: ConfigFile>(_: &T) {}
     _accept(&Config {
+        batch: HashMap::new(),
         tool_version: String::new(),
         paths: Paths {
             specs: String::new(),
@@ -161,6 +162,7 @@ bad = [""]
 #[test]
 fn validate_flags_empty_tool_version() {
     let config = Config {
+        batch: HashMap::new(),
         tool_version: String::new(),
         paths: Paths {
             specs: "s".into(),
@@ -180,6 +182,7 @@ fn validate_flags_empty_tool_version() {
 #[test]
 fn validate_flags_zero_max_and_steps() {
     let config = Config {
+        batch: HashMap::new(),
         tool_version: env!("CARGO_PKG_VERSION").into(),
         paths: Paths {
             specs: "s".into(),
@@ -219,4 +222,76 @@ fn p_prune() {
     config_implements_config_file();
     registry_registers_espectacular_config();
     config_path_uses_espectacular_marker();
+}
+
+// ---- generalize-runner-batched-execution: [batch.<name>] composition ----
+
+fn repo_with_config(config_toml: &str) -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    let config_path = dir.path().join(".espectacular/config.toml");
+    std::fs::create_dir_all(config_path.parent().unwrap()).unwrap();
+    let body = config_toml.replace("@VERSION@", env!("CARGO_PKG_VERSION"));
+    std::fs::write(&config_path, body).unwrap();
+    dir
+}
+
+// eo0 cycle 1.1 (C-batch-configured): batch composition is carried per runner
+// under `[batch.<name>]` — selection-flag prefix, join style, structured-
+// reporter flag — and parses into typed BatchComposition entries.
+#[test]
+fn batch_composition_parses_per_runner() {
+    let dir = repo_with_config(
+        r##"tool_version = "@VERSION@"
+[paths]
+specs = "openspec/specs"
+changes = "openspec/changes"
+[runners]
+
+[batch.clojure]
+selection = "--var="
+join = "repeat"
+reporter = "--reporter=json"
+
+[batch.pytest]
+selection = ""
+join = "positional"
+reporter = "--reporter=json"
+"##,
+    );
+    let config = load(dir.path()).unwrap();
+    let clojure = config.batch.get("clojure").expect("clojure batch entry");
+    assert_eq!(clojure.selection, "--var=");
+    assert_eq!(clojure.join, JoinStyle::Repeat);
+    assert_eq!(clojure.reporter, "--reporter=json");
+    let pytest = config.batch.get("pytest").expect("pytest batch entry");
+    assert_eq!(pytest.selection, "");
+    assert_eq!(pytest.join, JoinStyle::Positional);
+}
+
+// eo0 cycle 1.1 (C-batch-configured): a config without a `[batch]` section —
+// every corpus predating this change — yields an empty composition map.
+#[test]
+fn batch_section_defaults_empty() {
+    let config = load(Path::new(VALID_REPO)).unwrap();
+    assert!(config.batch.is_empty());
+}
+
+// eo0 cycle 1.1 (C-batch-configured): an unknown join style is a config
+// error — composition cannot be guessed.
+#[test]
+fn unknown_join_style_fails_load() {
+    let dir = repo_with_config(
+        r##"tool_version = "@VERSION@"
+[paths]
+specs = "openspec/specs"
+changes = "openspec/changes"
+[runners]
+
+[batch.clojure]
+selection = "--var="
+join = "frobnicate"
+reporter = "--reporter=json"
+"##,
+    );
+    assert!(load(dir.path()).is_err(), "unknown join style must fail");
 }

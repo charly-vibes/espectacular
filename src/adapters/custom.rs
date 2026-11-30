@@ -95,6 +95,7 @@ mod tests {
         let mut runners = HashMap::new();
         runners.insert("custom".to_string(), argv);
         Config {
+            batch: HashMap::new(),
             tool_version: "0.1.0".to_string(),
             paths: Paths {
                 specs: "openspec/specs".to_string(),
@@ -109,6 +110,7 @@ mod tests {
 
     fn config_no_custom() -> Config {
         Config {
+            batch: HashMap::new(),
             tool_version: "0.1.0".to_string(),
             paths: Paths {
                 specs: "openspec/specs".to_string(),

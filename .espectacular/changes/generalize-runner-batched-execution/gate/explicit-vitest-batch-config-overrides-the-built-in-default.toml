@@ -1,6 +1,6 @@
 archetype = "PF"
 authored_with = "0.12.3"
-description = "vitest composes its batched invocation from the explicit runners.batch.vitest section, not the built-in default"
+description = "vitest composes its batched invocation from the explicit [batch.vitest] section, not the built-in default"
 falsifiability_class = "safety"
 id = "explicit-vitest-batch-config-overrides-the-built-in-default"
 status = "active"

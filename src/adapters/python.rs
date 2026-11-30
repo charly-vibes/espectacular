@@ -242,6 +242,7 @@ mod tests {
                 changes: "openspec/changes".to_string(),
             },
             runners: HashMap::new(),
+            batch: HashMap::new(),
             quality: Default::default(),
             capabilities: Default::default(),
             lint: Default::default(),
