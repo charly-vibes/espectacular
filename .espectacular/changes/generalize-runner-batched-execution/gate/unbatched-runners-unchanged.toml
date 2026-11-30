@@ -1,0 +1,15 @@
+archetype = "PF"
+authored_with = "0.12.3"
+description = "each binding spawns per-contract with exit-code verdicts and the check output is byte-identical to pre-change behavior"
+falsifiability_class = "safety"
+id = "unbatched-runners-unchanged"
+status = "active"
+superseded_by = ""
+
+[[tests.cargo]]
+flags = "never_batch"
+timeout_seconds = 120
+
+[[tests.cargo]]
+flags = "keeps_dual_engine_constructs"
+timeout_seconds = 120
