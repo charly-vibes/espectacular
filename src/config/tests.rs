@@ -293,5 +293,9 @@ join = "frobnicate"
 reporter = "--reporter=json"
 "##,
     );
-    assert!(load(dir.path()).is_err(), "unknown join style must fail");
+    let err = load(dir.path()).expect_err("unknown join style must fail");
+    assert!(
+        err.to_string().contains("unknown variant"),
+        "failure must be the join enum, not an unrelated config error: {err}"
+    );
 }
