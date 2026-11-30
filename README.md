@@ -255,7 +255,7 @@ Scope each entry to the single test that verifies the scenario, using the runner
 - **cargo**: substring filter — `flags = "scenario_id"` matches test names containing the scenario id (this is how the property-derived `p-*` contracts bind). A filter that matches nothing fails the gate via `no-tests-ran`, so a typo in the binding cannot silently pass
 - **pytest**: node id or keyword — `flags = "tests/unit/test_message.py::test_defaults"` or `flags = "-kmessage_defaults"`
 - **vitest**: `flags = "--testNamePattern=message_defaults"`
-- **vitest batching (GH#40)**: when more than 8 pattern-scoped vitest bindings exist for one runner type, they share ONE `--reporter=json` invocation with an OR-joined `--testNamePattern`; each contract's verdict is attributed from the structured per-test output. Bindings using JS-only regex constructs (lookaround, backreferences) keep per-binding spawns; any batched-invocation degeneration (unparseable/oversized output, error, timeout) emits a non-gating `batch-fallback` warning and re-runs the affected bindings per-contract
+- **Runner batching (GH#40)**: when more than 8 batchable bindings exist for one runner type, they share ONE structured-reporter invocation instead of spawning per contract; each contract's verdict is attributed from the structured per-test output (see `Batched invocations` below). Bindings whose selection token uses JS-only regex constructs (lookaround, backreferences) with `join = "regex"` keep per-binding spawns; any batched-invocation degeneration (unparseable/oversized output, error, timeout) emits a non-gating `batch-fallback` warning and re-runs the affected bindings per-contract
 - **Frameworks without test filtering** (e.g. Julia's `Test`): dispatch on the scenario id inside the test file — pass it as an argument or environment variable and select the matching `@testset` to run:
 
 ```toml
@@ -278,6 +278,46 @@ end
 Note: `flags` reaches the runner as a single argument — prefer one-token forms (node ids, `--flag=value`, `-k<expr>`). When you need multiple arguments, use a `[[tests.shell]]` entry instead: its `command` is passed to `/bin/sh -c` and tokenizes normally (requires a POSIX shell).
 
 If a framework offers no selection mechanism at all and dispatching is not feasible, split scenarios into separate test files so one include runs one scenario's assertions only. See `ah explain scenario-scoped-tests`.
+
+#### Batched invocations (`[batch.<name>]`)
+
+When a runner type accumulates many per-contract bindings, `ah check` can collapse them into one batched invocation. Configure composition in `.espectacular/config.toml` with an optional top-level table per runner name:
+
+```toml
+[runners]
+vitest = ["npx", "vitest", "run"]
+
+[batch.vitest]          # optional; overrides vitest's built-in default
+selection = "--testNamePattern="
+join = "regex"          # regex | repeat | positional
+reporter = "--reporter=json"
+```
+
+- `selection`: the selection-flag prefix; bindings qualify when their `flags` are exactly `selection + token` with a non-empty token. May be empty for `join = "positional"`. It must end at a token boundary (`--var=`, `--var `, `src/` — not a bare `--var` that also prefixes longer flags like `--variable=x`), and a non-empty selection on a positional join serves eligibility only — it never reaches the composed argv (the bare token does).
+- `join` composes the tokens into one argv:
+  - `regex` — tokens are wrapped in `(?:…)` and OR-joined onto the selection flag (today's vitest shape). Tokens using JS-only regex constructs (lookaround, backreferences) cannot be re-matched by the Rust regex engine, so those bindings keep per-binding spawns.
+  - `repeat` — the selection is appended once per token (`--var=ns/a --var=ns/b`); a selection ending in whitespace composes as two argv elements per token (`--var`, `ns/a`). Attribution re-matches tokens by exact `fullName` equality, so regex metacharacters in tokens are safe.
+  - `positional` — bare tokens are appended as positional argv entries (pytest node ids, libtest filters). Attribution likewise re-matches by exact `fullName` equality.
+- `reporter`: the flag that makes the runner emit its structured JSON report (must be non-empty).
+
+Defaults and eligibility:
+
+- vitest keeps its built-in default (`--testNamePattern=` / `regex` / `--reporter=json`) with no `[batch]` section; an explicit `[batch.vitest]` overrides it. Any other runner without a `[batch.<name>]` section never batches.
+- The threshold is 8 bindings per runner type: at or below it, bindings spawn per contract as before; above it, they share one batched invocation. Non-batchable bindings (anything not shaped `selection + token`) always spawn per contract; a false negative costs one extra spawn, nothing more.
+- A degenerate batched invocation (unparseable or oversized output, runner error, timeout) emits a non-gating `batch-fallback` warning and re-runs the affected bindings per contract.
+
+Structured-output contract (jest-compatible; the same schema the attribution already parses):
+
+```json
+{
+  "testResults": [
+    { "assertionResults": [ { "fullName": "...", "status": "..." } ] }
+  ]
+}
+```
+
+- `fullName` must match the binding's selection token: for `join = "regex"` the token is a pattern matched anywhere in `fullName`; for `join = "repeat"`/`"positional"` the token must EQUAL `fullName` exactly (containment cannot attribute — a token must never inherit a different test's verdict). Each contract's verdict is attributed by that match.
+- Allowed `status` values and verdicts: `passed` → the contract passes; `failed` → contract `test-failing`; `skipped`, `pending`, or `todo` → the contract emits `no-tests-ran`. If stdout is only a reporter notice naming an output file, that file is parsed (report parse is capped at 64 MiB). A contract whose token matches no test emits `no-tests-ran` regardless of the batched exit code.
 
 ### `falsifiability_class`
 

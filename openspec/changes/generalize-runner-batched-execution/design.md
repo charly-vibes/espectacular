@@ -65,9 +65,14 @@ future deprecation cycle can require explicit config.
   (today's vitest shape). The JS-only-regex guard applies (Rust regex engine
   compiles the rematch).
 - `positional`: append bare tokens as positional argv entries (pytest node
-  ids, libtest filters). Attribution re-matches tokens **regex-escaped** so
-  `::`, `()`, `.` in node ids cannot act as regex metacharacters.
-- `repeat`: append the selection flag once per token (`--var ns/a --var ns/b`).
+  ids, libtest filters). Attribution re-matches tokens by **exact fullName
+  equality** (ro5u cycle-3 HIGH-1: containment could let `p_a` inherit
+  `p_ab`'s verdict — a false pass), which also makes `::`, `()`, `.` in node
+  ids inert.
+- `repeat`: append the selection once per token — concatenated
+  (`--var=ns/a`) when the selection ends in a non-whitespace delimiter, or
+  as two argv elements (`--var`, `ns/a`) when it ends in whitespace, so the
+  space-separated flag/value shape is expressible.
 
 All three are cheap once composition is config-driven, and bogart's clojure
 runner needs a flag-repeating shape (`:var` selectors) while pytest/libtest

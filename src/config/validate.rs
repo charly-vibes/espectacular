@@ -26,6 +26,17 @@ pub(super) fn batch_composition(
     } else {
         require_token_delimiter(composition, field, results);
     }
+    // An empty reporter flag would compose a batched invocation without the
+    // structured output the attribution contract needs — every run would
+    // burn a batched attempt plus per-binding re-runs for a typo detectable
+    // at load (eo0 ro5u cycle-3 MED-3).
+    if composition.reporter.is_empty() {
+        results.push(ConfigValidation::error(
+            format!("batch.{name}.reporter"),
+            "reporter must be non-empty: the structured reporter flag enables per-contract attribution"
+                .to_string(),
+        ));
+    }
 }
 
 /// An empty selection composes bare tokens; only positional joins do that.

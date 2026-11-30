@@ -71,40 +71,44 @@ fn parse_report(stdout: &str, repo_root: &Path) -> Option<VitestReport> {
 }
 
 /// Classify one binding against the parsed assertions. Regex-join tokens
-/// re-match as patterns; literal-join tokens (repeat, positional) re-match
-/// regex-escaped (generalize-runner-batched-execution task 3.3), so a
-/// metacharacter in a node id cannot match a different test name.
+/// re-match as patterns (substring, like the runner's own selection);
+/// literal-join tokens (repeat, positional) re-match by EXACT fullName
+/// equality (generalize-runner-batched-execution task 3.3 + ro5u HIGH-1):
+/// regex-escaping keeps metacharacters from drifting, and equality keeps a
+/// token from inheriting a different test's verdict via substring
+/// containment (`p_a` must not pass because `p_ab` passed) — the one
+/// direction misconfiguration must never take. The config-author contract
+/// (task 6.1): a literal token must equal the structured report's fullName.
 fn verdict_for(
     binding: &BatchableBinding,
     assertions: &[&VitestAssertion],
     result: &TestResult,
     join: JoinStyle,
 ) -> BatchedVerdict {
-    let rematch = match join {
-        JoinStyle::Regex => format!("(?:{})", binding.token),
-        // Literal tokens (repeat, positional) re-match regex-escaped so
-        // metacharacters in a node id or selector cannot match a different
-        // test name (task 3.3, design D3).
-        JoinStyle::Repeat | JoinStyle::Positional => {
-            format!("(?:{})", regex::escape(&binding.token))
-        }
+    let re = match join {
+        JoinStyle::Regex => match Regex::new(&format!("(?:{})", binding.token)) {
+            // The batched invocation already matched with the JS engine; if
+            // the Rust engine cannot compile the same pattern the
+            // attribution view is incomplete → per-binding fallback.
+            Ok(re) => Some(re),
+            Err(_) => {
+                return BatchedVerdict::Fallback(
+                    "pattern not compilable by the attribution engine".to_string(),
+                )
+            }
+        },
+        // Literal tokens (repeat, positional): equality, not containment.
+        JoinStyle::Repeat | JoinStyle::Positional => None,
     };
-    let re = match Regex::new(&rematch) {
-        // The batched invocation already matched with the JS engine; if the
-        // Rust engine cannot compile the same pattern the attribution view is
-        // incomplete → per-binding fallback.
-        Err(_) => {
-            return BatchedVerdict::Fallback(
-                "pattern not compilable by the attribution engine".to_string(),
-            )
-        }
-        Ok(re) => re,
+    let matches_token = |full_name: &str| match &re {
+        Some(re) => re.is_match(full_name),
+        None => full_name == binding.token,
     };
     let mut any_matched = false;
     let mut any_failed = false;
     let mut all_passed = true;
     for assertion in assertions {
-        if !re.is_match(&assertion.full_name) {
+        if !matches_token(&assertion.full_name) {
             continue;
         }
         any_matched = true;
@@ -265,6 +269,28 @@ mod tests {
         .unwrap();
 
         assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
+    }
+
+    // eo0 ro5u cycle-3 HIGH-1: literal tokens re-match by EXACT fullName
+    // equality — containment (`p_a` inside `p_ab`) must not let a binding
+    // inherit another test's verdict, or an under-selecting runner could
+    // turn a never-run contract into a false pass.
+    #[test]
+    fn attribution_literal_tokens_match_by_equality_not_containment() {
+        let bindings = vec![entry_with_pattern("p_a"), entry_with_pattern("p_ab")];
+        let stdout = report_json(&[("p_ab", "passed")]);
+
+        let verdicts = attribute(
+            &bindings,
+            &batch_result(Some(0)),
+            &stdout,
+            Path::new("."),
+            JoinStyle::Positional,
+        )
+        .unwrap();
+
+        assert!(matches!(verdicts[0], BatchedVerdict::NoTestsRan(_)));
+        assert!(matches!(verdicts[1], BatchedVerdict::Passed));
     }
 
     // Same guard for repeat joins: `p+a` must not match the differently

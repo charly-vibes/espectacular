@@ -1,12 +1,13 @@
-//! Batched runner execution for eligible vitest bindings.
+//! Batched runner execution for eligible bindings.
 //!
-//! Purpose: execute many pattern-scoped vitest bindings as ONE OR-joined
-//! invocation when their count exceeds `batching::BATCH_THRESHOLD`, and fall
-//! back to per-binding runs otherwise.
+//! Purpose: execute a runner type's eligible bindings as ONE composed
+//! invocation — per its declared `[batch.<name>]` composition (or vitest's
+//! built-in default) — when their per-runner count exceeds
+//! `batching::BATCH_THRESHOLD`, and fall back to per-binding runs otherwise.
 //!
-//! Responsibilities: the batch/per-binding split, per-binding attribution of
-//! batched verdicts, and the named degradation warning when a batched
-//! invocation cannot attribute results (C-batch-fallback).
+//! Responsibilities: the per-runner batch/per-binding split, per-binding
+//! attribution of batched verdicts, and the named degradation warning when a
+//! batched invocation cannot attribute results (C-batch-fallback).
 //!
 //! Rationale: runner startup dominates push-gate time, but batching must
 //! never weaken falsification — a degenerate batch degrades to per-binding

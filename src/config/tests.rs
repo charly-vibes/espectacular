@@ -352,6 +352,31 @@ reporter = "--reporter=json"
     }
 }
 
+// eo0 ro5u cycle-3 MED-3: an empty reporter flag composes a batched
+// invocation without the structured output attribution needs — rejected at
+// config load like other malformed config.
+#[test]
+fn batch_empty_reporter_fails_load() {
+    let dir = repo_with_config(
+        r##"tool_version = "@VERSION@"
+[paths]
+specs = "openspec/specs"
+changes = "openspec/changes"
+[runners]
+
+[batch.clojure]
+selection = "--var="
+join = "repeat"
+reporter = ""
+"##,
+    );
+    let err = load(dir.path()).expect_err("empty reporter must fail");
+    assert!(
+        err.to_string().contains("reporter must be non-empty"),
+        "failure must name the reporter rule, not an unrelated config error: {err}"
+    );
+}
+
 // eo0 ro5u MED-3 (design D2): `for_runner` resolves the composition per
 // runner — explicit `[batch.vitest]` overrides the built-in default, vitest
 // falls back to it when unconfigured, and other unconfigured runners get

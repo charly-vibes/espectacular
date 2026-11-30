@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "adopted_at": "2026-11-30T22:50:41Z",
+  "adopted_at": "2026-11-30T22:58:52Z",
   "finding_ids": [
     "src/adapters/custom.rs::::unwraps",
     "src/adapters/custom.rs::run::function_lines_max",
@@ -17,6 +17,7 @@
     "src/batching/attribution.rs::verdict_for::function_lines_max",
     "src/batching/eligibility.rs::::unwraps",
     "src/batching/eligibility.rs::has_js_only_constructs::function_lines_max",
+    "src/batching/execute.rs::::file_lines",
     "src/batching/execute.rs::::unwraps",
     "src/batching/execute.rs::batched_verdicts::params_max",
     "src/check/batch.rs::run_batched::params_max",
@@ -32,6 +33,7 @@
     "src/check/execute.rs::run_quality_binding::params_max",
     "src/check/execute.rs::run_scenario::function_lines_max",
     "src/check/execute.rs::run_scenario::params_max",
+    "src/config/tests.rs::::file_lines",
     "src/config/tests.rs::::unwraps",
     "src/config/tests.rs::valid_repo_with_current_version::function_lines_max",
     "src/runner.rs::::mut_ratio",

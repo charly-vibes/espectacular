@@ -1,12 +1,13 @@
 //! Batched invocation: composition, execution, and degeneration to fallback.
 //!
-//! Purpose: run every eligible binding as ONE OR-joined invocation and hand
-//! the captured output to attribution, never letting the batched exit code
-//! produce a verdict by itself.
+//! Purpose: run a runner type's eligible bindings as ONE composed invocation
+//! — per its declared `[batch.<name>]` composition (or vitest's built-in
+//! default) — and hand the captured output to attribution, never letting the
+//! batched exit code produce a verdict by itself.
 //!
-//! Responsibilities: compose the runner argv (structured reporter, OR-joined
-//! pattern, max-entry timeout) and map any degenerate outcome to named
-//! per-binding fallbacks.
+//! Responsibilities: compose the runner argv (structured reporter flag,
+//! selection tokens joined per the declared join style, max-entry timeout)
+//! and map any degenerate outcome to named per-binding fallbacks.
 //!
 //! Rationale: batching only pays off when its result is exactly as strict as
 //! per-binding execution; anything doubtful must re-run per binding.
@@ -82,13 +83,19 @@ fn batched_verdicts(
 /// Compose the single batched invocation: the runner argv plus the structured
 /// reporter and the selection tokens joined per the declared composition
 /// (generalize-runner-batched-execution tasks 3.1-3.2), under the maximum
-/// timeout_seconds across the batched entries (C-batch-timeout).
+/// timeout_seconds across the batched entries (C-batch-timeout). An empty
+/// bindings slice is an error: it would compose an empty alternation matching
+/// every fullName (eo0 ro5u cycle-3 LOW-7).
 fn plan(
     config: &Config,
     runner_name: &str,
     bindings: &[BatchableBinding],
     composition: &BatchComposition,
 ) -> anyhow::Result<PlannedCommand> {
+    anyhow::ensure!(
+        !bindings.is_empty(),
+        "batched invocation needs at least one binding"
+    );
     let runner = config
         .runners
         .get(runner_name)
@@ -96,11 +103,7 @@ fn plan(
 
     let argv = compose_argv(runner, composition, bindings);
 
-    let timeout_seconds = bindings
-        .iter()
-        .map(|b| b.entry.timeout_seconds.unwrap_or(DEFAULT_TIMEOUT_SECONDS))
-        .max()
-        .unwrap_or(DEFAULT_TIMEOUT_SECONDS);
+    let timeout_seconds = max_entry_timeout(bindings);
     anyhow::ensure!(timeout_seconds > 0, "timeout_seconds must be positive");
 
     Ok(PlannedCommand {
@@ -111,12 +114,24 @@ fn plan(
     })
 }
 
+/// The batched invocation runs under the maximum timeout_seconds across its
+/// entries (C-batch-timeout).
+fn max_entry_timeout(bindings: &[BatchableBinding]) -> u64 {
+    bindings
+        .iter()
+        .map(|b| b.entry.timeout_seconds.unwrap_or(DEFAULT_TIMEOUT_SECONDS))
+        .max()
+        .unwrap_or(DEFAULT_TIMEOUT_SECONDS)
+}
+
 /// Append the structured reporter flag and the selection tokens joined per
 /// the declared composition (design D3). Each regex-join token is wrapped in
 /// a non-capturing group so anchors and `|` inside one token cannot bleed
 /// into the join; an unbalanced token surfaces as a Rust-regex compile
 /// failure in attribution → fallback. Literal joins append selection+token
-/// (repeat) or bare tokens (positional) instead.
+/// (repeat) or bare tokens (positional) instead; a repeat selection ending
+/// in whitespace composes as TWO argv elements (`--var`, token) so the
+/// space-separated flag/value shape is expressible from config.
 fn compose_argv(
     runner: &[String],
     composition: &BatchComposition,
@@ -133,11 +148,7 @@ fn compose_argv(
                 .join("|");
             argv.push(format!("{}({joined})", composition.selection));
         }
-        JoinStyle::Repeat => {
-            for binding in bindings {
-                argv.push(format!("{}{}", composition.selection, binding.token));
-            }
-        }
+        JoinStyle::Repeat => push_repeat_tokens(&mut argv, composition, bindings),
         JoinStyle::Positional => {
             for binding in bindings {
                 argv.push(binding.token.clone());
@@ -145,6 +156,27 @@ fn compose_argv(
         }
     }
     argv
+}
+
+/// The selection appends once per token: concatenated (`--var=ns/a`) when the
+/// selection ends in a non-whitespace delimiter, or as two argv elements
+/// (`--var`, `ns/a`) when it ends in whitespace — the space-separated
+/// flag/value shape (design D3).
+fn push_repeat_tokens(
+    argv: &mut Vec<String>,
+    composition: &BatchComposition,
+    bindings: &[BatchableBinding],
+) {
+    let space_separated = composition.selection.ends_with(char::is_whitespace);
+    let flag = composition.selection.trim_end().to_string();
+    for binding in bindings {
+        if space_separated {
+            argv.push(flag.clone());
+            argv.push(binding.token.clone());
+        } else {
+            argv.push(format!("{}{}", composition.selection, binding.token));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -326,6 +358,36 @@ mod tests {
         assert_eq!(planned.test_type, "clojure");
     }
 
+    // eo0 ro5u cycle-3 MED-2: a repeat selection ending in whitespace is the
+    // space-separated flag/value shape (design D3's `--var ns/a`) and must
+    // compose as two argv elements per token, not one garbled element.
+    #[test]
+    fn repeat_join_splits_whitespace_selection_per_token() {
+        let composition = composition("--var ", JoinStyle::Repeat, "--out=json");
+        let config = config_with_runner("clojure", composition.clone());
+
+        let planned = plan(
+            &config,
+            "clojure",
+            &[binding("ns_a", "--var ns_a"), binding("ns_b", "--var ns_b")],
+            &composition,
+        )
+        .unwrap();
+
+        assert_eq!(
+            planned.argv,
+            vec![
+                "/bin/sh",
+                "clojure.sh",
+                "--out=json",
+                "--var",
+                "ns_a",
+                "--var",
+                "ns_b"
+            ]
+        );
+    }
+
     // (C-batch-configured, positional join): bare tokens append as argv
     // entries — the selection prefix is an eligibility notion only, it must
     // not leak into the composed invocation.
@@ -361,6 +423,71 @@ mod tests {
             &composition,
         );
 
+        assert!(result.is_err());
+    }
+
+    // eo0 ro5u cycle-3 LOW-7: the single-binding shapes per join style —
+    // repeat composes one flag element, positional one bare token.
+    #[test]
+    fn single_binding_composes_one_element_per_join_style() {
+        let repeat = composition("--var=", JoinStyle::Repeat, "--out=json");
+        let config = config_with_runner("clojure", repeat.clone());
+        let planned = plan(
+            &config,
+            "clojure",
+            &[binding("ns_a", "--var=ns_a")],
+            &repeat,
+        )
+        .unwrap();
+        assert_eq!(planned.argv[2..], ["--out=json", "--var=ns_a"]);
+
+        let positional = composition("", JoinStyle::Positional, "--out=json");
+        let config = config_with_runner("pytest", positional.clone());
+        let planned = plan(&config, "pytest", &[binding("ns::a", "ns::a")], &positional).unwrap();
+        assert_eq!(planned.argv[2..], ["--out=json", "ns::a"]);
+    }
+
+    // eo0 ro5u cycle-3 LOW-7: the composition reaches plan() through
+    // for_runner's config lookup — an explicit [batch.vitest] override
+    // composes argv per the override, not the built-in default.
+    #[test]
+    fn plan_composes_through_the_configured_vitest_override() {
+        let mut config = vitest_config();
+        config.batch.insert(
+            "vitest".to_string(),
+            composition("--grep=", JoinStyle::Repeat, "--out=json"),
+        );
+
+        let composition = BatchComposition::for_runner(&config, "vitest").unwrap();
+        let planned = plan(
+            &config,
+            "vitest",
+            &[binding("p_a", "--grep=p_a"), binding("p_b", "--grep=p_b")],
+            &composition,
+        )
+        .unwrap();
+
+        assert_eq!(
+            planned.argv,
+            vec![
+                "/bin/sh",
+                "vitest.sh",
+                "--out=json",
+                "--grep=p_a",
+                "--grep=p_b"
+            ]
+        );
+    }
+
+    // An empty bindings slice cannot compose a meaningful invocation.
+    #[test]
+    fn plan_errors_on_empty_bindings() {
+        let result = plan(
+            &vitest_config(),
+            "vitest",
+            &[],
+            &BatchComposition::vitest_default(),
+        );
         assert!(result.is_err());
     }
 }
