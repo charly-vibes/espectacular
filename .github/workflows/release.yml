@@ -168,7 +168,7 @@ jobs:
       # runs before the provenance manifest so the bundle digest is bound
       # into provenance.json too.
       - name: Install wild extractor
-        run: cargo install wild-vibes --version 0.2.1 --locked
+        run: cargo install wild-vibes --version 0.2.0 --locked
 
       - name: Extract contract bundle
         run: bash scripts/make-contract-bundle.sh "${{ steps.pkg.outputs.version }}" dist
