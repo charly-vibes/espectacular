@@ -166,14 +166,11 @@ fn run_scenario(
     }
 }
 
-/// plan() still composes vitest argv only; other runners join the batched
-/// path once execute reads BatchComposition
-/// (generalize-runner-batched-execution tasks 3.2/4.5). for_runner's None
-/// for unconfigured non-vitest runners encodes the gate — no panic path.
+/// Bindings of any runner type with batch composition configured
+/// (`[batch.<name>]`, or vitest's built-in default) are batch-eligible;
+/// for_runner's None for unconfigured non-vitest runners means never batch
+/// (generalize-runner-batched-execution task 4.5, design D2).
 fn batchable_token(cfg: &config::Config, test_type: &str, entry: &TestEntry) -> Option<String> {
-    if test_type != "vitest" {
-        return None;
-    }
     let composition = config::BatchComposition::for_runner(cfg, test_type)?;
     batching::batchable(entry, &composition)
 }
@@ -199,6 +196,7 @@ fn run_binding(
         run.batchable.push((
             scenario_index,
             batching::BatchableBinding {
+                runner: test_type.to_string(),
                 token,
                 entry: entry.clone(),
             },
@@ -354,7 +352,7 @@ pub(crate) fn run_binding_fallback(
     binding: &batching::BatchableBinding,
     run: &mut ExecutionState,
 ) {
-    let result = match adapters::invoke(repo_root, cfg, "vitest", &binding.entry) {
+    let result = match adapters::invoke(repo_root, cfg, &binding.runner, &binding.entry) {
         Ok(result) => result,
         Err(error) => {
             let finding = structural_report(

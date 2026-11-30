@@ -35,19 +35,19 @@ from feature commits. Tasks map to the spec scenarios their assertions cover.
 
 ## 4. End-to-end gate scenarios
 
-- [ ] 4.1 RED: fixture with a synthetic non-vitest runner (batch config +
+- [x] 4.1 RED: fixture with a synthetic non-vitest runner (batch config +
       structured reporter) and >8 bindings — exactly one invocation,
       per-contract attribution incl. matched-zero and fallback re-run
       (covers "Configured non-vitest runner batches", "Matched-zero batched
       contract still fails", "Batch fallback re-runs per binding")
-- [ ] 4.2 RED: vitest corpus with no `[batch]` section batches as
+- [x] 4.2 RED: vitest corpus with no `[batch]` section batches as
       before (covers "Vitest batches without batch config")
-- [ ] 4.3 RED: cargo/shell corpus with no batch config stays byte-identical
+- [x] 4.3 RED: cargo/shell corpus with no batch config stays byte-identical
       (covers "Unbatched runners unchanged")
-- [ ] 4.4 RED→GREEN: explicit `[batch.vitest]` override composes per
+- [x] 4.4 RED→GREEN: explicit `[batch.vitest]` override composes per
       the section, not the built-in default (covers "Explicit vitest batch
       config overrides the built-in default")
-- [ ] 4.5 GREEN: wire eligibility → execute through config in
+- [x] 4.5 GREEN: wire eligibility → execute through config in
       `src/batching.rs`
 
 ## 5. Contract correspondence

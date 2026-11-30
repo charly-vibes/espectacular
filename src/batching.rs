@@ -67,6 +67,7 @@ pub(crate) mod test_support {
 
     pub(crate) fn entry_with_pattern(pattern: &str) -> BatchableBinding {
         BatchableBinding {
+            runner: "vitest".to_string(),
             token: pattern.to_string(),
             entry: TestEntry {
                 flags: Some(format!("--testNamePattern={pattern}")),

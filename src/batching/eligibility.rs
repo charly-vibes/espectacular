@@ -20,9 +20,11 @@ use crate::contracts::TestEntry;
 
 /// A binding eligible for batching: one runner-type binding whose flags are
 /// exactly a scenario-scoped selection token under its runner's declared
-/// batch composition.
+/// batch composition. `runner` names the runner type (the `tests.<type>`
+/// contract key) the binding groups under.
 #[derive(Debug, Clone)]
 pub(crate) struct BatchableBinding {
+    pub runner: String,
     pub token: String,
     pub entry: TestEntry,
 }

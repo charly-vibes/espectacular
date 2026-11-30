@@ -241,6 +241,7 @@ mod tests {
 
     fn binding(token: &str, flags: &str) -> BatchableBinding {
         BatchableBinding {
+            runner: String::new(),
             token: token.to_string(),
             entry: TestEntry {
                 flags: Some(flags.to_string()),
