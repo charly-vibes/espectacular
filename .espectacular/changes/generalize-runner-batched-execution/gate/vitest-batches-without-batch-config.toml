@@ -1,0 +1,11 @@
+archetype = "PF"
+authored_with = "0.12.3"
+description = "vitest batches exactly as before this change via its built-in default composition"
+falsifiability_class = "safety"
+id = "vitest-batches-without-batch-config"
+status = "active"
+superseded_by = ""
+
+[[tests.cargo]]
+flags = "batched_vitest_bindings_spawn_one_invocation"
+timeout_seconds = 120

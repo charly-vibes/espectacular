@@ -1,0 +1,11 @@
+archetype = "PF"
+authored_with = "0.12.3"
+description = "that contract emits no-tests-ran while the batched invocation's exit code does not cover it"
+falsifiability_class = "safety"
+id = "matched-zero-batched-contract-still-fails"
+status = "active"
+superseded_by = ""
+
+[[tests.cargo]]
+flags = "no_tests_ran"
+timeout_seconds = 120

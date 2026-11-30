@@ -24,7 +24,7 @@ mod eligibility;
 mod execute;
 
 pub(crate) use attribution::BatchedVerdict;
-pub(crate) use eligibility::{batchable_pattern, BatchableBinding};
+pub(crate) use eligibility::{batchable, BatchableBinding};
 pub(crate) use execute::run_batch;
 
 /// Bindings at or below this count keep per-binding spawns; above it, one
@@ -54,6 +54,7 @@ pub(crate) mod test_support {
                 specs: "openspec/specs".to_string(),
                 changes: "openspec/changes".to_string(),
             },
+            batch: HashMap::new(),
             runners: HashMap::from([(
                 "vitest".to_string(),
                 vec!["/bin/sh".to_string(), "vitest.sh".to_string()],
@@ -66,7 +67,8 @@ pub(crate) mod test_support {
 
     pub(crate) fn entry_with_pattern(pattern: &str) -> BatchableBinding {
         BatchableBinding {
-            pattern: pattern.to_string(),
+            runner: "vitest".to_string(),
+            token: pattern.to_string(),
             entry: TestEntry {
                 flags: Some(format!("--testNamePattern={pattern}")),
                 command: None,
@@ -106,6 +108,7 @@ pub(crate) mod test_support {
                 specs: "openspec/specs".to_string(),
                 changes: "openspec/changes".to_string(),
             },
+            batch: HashMap::new(),
             runners: HashMap::from([(
                 "vitest".to_string(),
                 vec!["/bin/sh".to_string(), helper.to_str().unwrap().to_string()],

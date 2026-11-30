@@ -1,0 +1,11 @@
+archetype = "PF"
+authored_with = "0.12.3"
+description = "exactly one runner invocation executes for that runner type composed from its declared selection flag, join style, and structured-reporter flag"
+falsifiability_class = "safety"
+id = "batch-eligible-bindings-into-one-invocation"
+status = "active"
+superseded_by = ""
+
+[[tests.cargo]]
+flags = "spawn_one_invocation"
+timeout_seconds = 120

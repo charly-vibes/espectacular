@@ -166,6 +166,15 @@ fn run_scenario(
     }
 }
 
+/// Bindings of any runner type with batch composition configured
+/// (`[batch.<name>]`, or vitest's built-in default) are batch-eligible;
+/// for_runner's None for unconfigured non-vitest runners means never batch
+/// (generalize-runner-batched-execution task 4.5, design D2).
+fn batchable_token(cfg: &config::Config, test_type: &str, entry: &TestEntry) -> Option<String> {
+    let composition = config::BatchComposition::for_runner(cfg, test_type)?;
+    batching::batchable(entry, &composition)
+}
+
 /// Dispatch one binding: prune it, batch it, or execute it by test type.
 #[allow(clippy::too_many_arguments)]
 fn run_binding(
@@ -183,17 +192,16 @@ fn run_binding(
         run.testaruda_pruned += 1;
         return;
     }
-    if test_type == "vitest" {
-        if let Some(pattern) = batching::batchable_pattern(entry) {
-            run.batchable.push((
-                scenario_index,
-                batching::BatchableBinding {
-                    pattern,
-                    entry: entry.clone(),
-                },
-            ));
-            return;
-        }
+    if let Some(token) = batchable_token(cfg, test_type, entry) {
+        run.batchable.push((
+            scenario_index,
+            batching::BatchableBinding {
+                runner: test_type.to_string(),
+                token,
+                entry: entry.clone(),
+            },
+        ));
+        return;
     }
     match test_type {
         "custom" => run_custom_binding(repo_root, cfg, specs_root, scenario, entry, run),
@@ -344,7 +352,7 @@ pub(crate) fn run_binding_fallback(
     binding: &batching::BatchableBinding,
     run: &mut ExecutionState,
 ) {
-    let result = match adapters::invoke(repo_root, cfg, "vitest", &binding.entry) {
+    let result = match adapters::invoke(repo_root, cfg, &binding.runner, &binding.entry) {
         Ok(result) => result,
         Err(error) => {
             let finding = structural_report(

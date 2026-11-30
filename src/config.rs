@@ -28,12 +28,71 @@ pub struct Config {
     pub tool_version: String,
     pub paths: Paths,
     pub runners: HashMap<String, Vec<String>>,
+    /// Per-runner batch composition (`[batch.<name>]` tables) — declared for
+    /// runners whose bindings may join one batched invocation
+    /// (generalize-runner-batched-execution). Absent section → empty map:
+    /// unconfigured runners never batch, vitest keeps its built-in default.
+    #[serde(default)]
+    pub batch: HashMap<String, BatchComposition>,
     #[serde(default)]
     pub quality: QualityConfig,
     #[serde(default)]
     pub capabilities: CapabilitiesConfig,
     #[serde(default)]
     pub lint: LintConfig,
+}
+
+/// How one runner's batched invocation composes its selection tokens.
+#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum JoinStyle {
+    /// Tokens OR-join into a single regex argument (vitest
+    /// `--testNamePattern=(?:a)|(?:b)` shape); Rust-regex guard applies.
+    Regex,
+    /// Selection flag repeated once per token (`--var a --var b`).
+    Repeat,
+    /// Bare tokens appended as positional argv entries (pytest node ids,
+    /// libtest filters).
+    Positional,
+}
+
+/// One runner's declared batch composition (`[batch.<name>]`): the
+/// selection-flag prefix whose bindings are batchable, the join style that
+/// composes their tokens, and the flag enabling the runner's structured
+/// reporter (jest-compatible JSON output contract).
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+pub struct BatchComposition {
+    /// Selection-flag prefix; empty for positional joins whose bindings
+    /// carry bare tokens.
+    pub selection: String,
+    pub join: JoinStyle,
+    pub reporter: String,
+}
+
+impl BatchComposition {
+    /// Vitest's built-in composition (generalize-runner-batched-execution
+    /// design D2): today's hardcoded `--testNamePattern`/`regex`/`json`
+    /// shape, so existing corpora batch vitest with zero config. A
+    /// documented legacy shim — a future deprecation cycle can require
+    /// explicit config.
+    pub(crate) fn vitest_default() -> BatchComposition {
+        BatchComposition {
+            selection: "--testNamePattern=".to_string(),
+            join: JoinStyle::Regex,
+            reporter: "--reporter=json".to_string(),
+        }
+    }
+
+    /// The composition for one runner: its `[batch.<name>]` section when
+    /// declared, else vitest's built-in default; other unconfigured runners
+    /// get None and never batch.
+    pub(crate) fn for_runner(config: &Config, name: &str) -> Option<BatchComposition> {
+        config
+            .batch
+            .get(name)
+            .cloned()
+            .or_else(|| (name == "vitest").then(Self::vitest_default))
+    }
 }
 
 /// Spec-lint settings (`[lint]` table). All keys optional; defaults keep
@@ -117,6 +176,9 @@ impl ConfigFile for Config {
         validate::path_field("paths.changes", &self.paths.changes, &mut results);
         for (name, argv) in &self.runners {
             validate::runner(name, argv, &mut results);
+        }
+        for (name, composition) in &self.batch {
+            validate::batch_composition(name, composition, &mut results);
         }
         if self.lint.max_and_steps == 0 {
             results.push(ConfigValidation::error(
