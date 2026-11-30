@@ -7,7 +7,30 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [0.12.5] — 2026-11-30
+
+### Changed
+
+- **genesis-vibes 0.15** — pin bumped from 0.13 (genesis-5sm.3 fork
+  retirement + genesis-mqt/jxg.3 adoption). `ah init`'s lefthook wiring no
+  longer carries a local fork of the stage-scan logic: the hand-rolled
+  per-stage `ah check` scan is replaced by
+  `genesis::git_hooks::lefthook::is_wired`, and marker splicing /
+  per-stage-section idempotence stay in
+  `genesis::git_hooks::lefthook::ensure_wired`. The `ah:managed` markers and
+  the `ah-check` command entry remain espectacular config values. Envelope
+  constructors gained a caller `envelope_version` argument (`ah` passes its
+  own `CARGO_PKG_VERSION` for both version slots). Config and feedback
+  writes now go through genesis 0.15's atomic fs writes
+  (`extract_repository` gained `remote_key` handling).
+
+### Added
+
+- **Release artifacts carry the wild contract bundle** — the release
+  workflow attaches a bundle of the repo's contract corpus
+  (`scripts/make-contract-bundle.sh`) to GitHub releases (bd wild-39w).
+
+## [0.12.4] — 2026-11-25
 
 ### Changed
 
