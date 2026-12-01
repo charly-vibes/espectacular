@@ -1,6 +1,6 @@
 archetype = "PF"
 authored_with = "0.10.0"
-derived_from = "P-batch-count@7977d15a6f48"
+derived_from = "P-batch-count@e5cb8a4699e0"
 description = "exactly one runner invocation executes for that runner type; a corpus with 8 or fewer keeps per-binding spawns"
 falsifiability_class = "safety"
 id = "p-batch-count"

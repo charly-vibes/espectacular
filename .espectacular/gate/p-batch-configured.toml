@@ -1,0 +1,20 @@
+archetype = "PF"
+authored_with = "0.12.3"
+derived_from = "P-batch-configured@ac60fd7bcd45"
+description = "exactly one invocation executes for that runner composed per its declared selection flag, join style, and reporter flag; a corpus with no `[batch]` section still batches vitest via the built-in default, an explicit `[batch.vitest]` section overrides that default, and unconfigured runners never batch"
+falsifiability_class = "safety"
+id = "p-batch-configured"
+status = "active"
+superseded_by = ""
+
+[[tests.cargo]]
+flags = "configured_non_vitest_runner_batches"
+timeout_seconds = 120
+
+[[tests.cargo]]
+flags = "explicit_vitest_batch_config_overrides"
+timeout_seconds = 120
+
+[[tests.cargo]]
+flags = "batched_vitest_bindings_spawn_one_invocation"
+timeout_seconds = 120

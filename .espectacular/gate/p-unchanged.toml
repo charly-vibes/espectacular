@@ -1,6 +1,6 @@
 archetype = "PF"
 authored_with = "0.10.0"
-derived_from = "P-unchanged@b28d837644fc"
+derived_from = "P-unchanged@33c204171ab6"
 description = "check output is byte-identical to pre-change behavior"
 falsifiability_class = "safety"
 id = "p-unchanged"

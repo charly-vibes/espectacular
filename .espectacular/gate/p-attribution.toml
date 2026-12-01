@@ -1,6 +1,6 @@
 archetype = "PF"
 authored_with = "0.10.0"
-derived_from = "P-attribution@4b3c8d96ee32"
+derived_from = "P-attribution@b38f0ac2c577"
 description = "that contract emits test-failing while contracts whose matched tests all pass succeed"
 falsifiability_class = "safety"
 id = "p-attribution"

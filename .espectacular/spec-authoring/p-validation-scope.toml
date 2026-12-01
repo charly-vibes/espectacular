@@ -1,0 +1,12 @@
+archetype = "SA"
+authored_with = "0.12.3"
+derived_from = "P-validation-scope@2d20d4eea033"
+description = "`openspec validate --specs --strict` exits zero for the deployed specs while the corpus stays lint-clean under `spk lint`"
+falsifiability_class = "safety"
+id = "p-validation-scope"
+status = "active"
+superseded_by = ""
+
+[[tests.shell]]
+command = "openspec validate --specs --strict >/dev/null && just spec-lint >/dev/null"
+timeout_seconds = 300

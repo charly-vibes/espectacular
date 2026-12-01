@@ -30,16 +30,17 @@ statement: "WHEN ah check validates a spec corpus THE gate SHALL discover scenar
 | C-derived-stale | invariant | a derived contract whose derived_from hash does not match the canonical serialization of its source property row emits a contract-stale structural finding | [[gate]] |
 | C-sync-ownership | invariant | ah sync refreshes only derived fields (id, description, archetype, falsifiability_class, derived_from) and never overwrites human-owned fields (tests, status, superseded_by) | [[gate]] |
 | C-plain-unaffected | advisory | plain openspec specs and dual-format specs without Properties rows discover, gate, and check byte-identically to before this change | [[gate]] |
-| C-batch-threshold | invariant | bindings of one runner type with structured-reporter support and pattern-only flags batch into a single OR-joined invocation when their count exceeds the fixed threshold (8), and never batch at or below it | [[gate]] |
-| C-batch-attribution | invariant | a batched contract passes only when every structured-output test matched by its pattern reports passed; any matched test failed or skipped/todo emits a test-failing or no-tests-ran verdict for that contract | [[gate]] |
-| C-batch-matched-zero | invariant | a batched contract whose pattern matches no test in the structured output emits no-tests-ran regardless of the batched invocation exit code | [[gate]] |
+| C-batch-threshold | invariant | bindings of one runner type with batch composition configured (or vitest's built-in default) whose flags are a single selection token under that runner's rule batch into a single composed invocation when their count exceeds the fixed threshold (8), and never batch at or below it | [[gate]] |
+| C-batch-attribution | invariant | a batched contract passes only when every structured-output test matched by its selection token reports passed; any matched test failed or skipped/todo emits a test-failing or no-tests-ran verdict for that contract | [[gate]] |
+| C-batch-matched-zero | invariant | a batched contract whose selection token matches no test in the structured output emits no-tests-ran regardless of the batched invocation exit code | [[gate]] |
 | C-batch-fallback | invariant | an unparseable, errored, or timed-out batched invocation emits a named fallback signal and re-runs its bindings per-contract with exit-code verdicts | [[gate]] |
 | C-batch-timeout | invariant | the batched invocation runs under the maximum timeout_seconds across its batched entries and reports timed_out on expiry before falling back | [[gate]] |
-| C-unbatched-unchanged | invariant | runner types without structured-reporter support, bindings with JS-only regex constructs, and sets at or below the threshold keep per-binding exit-code execution byte-identical | [[gate]] |
+| C-unbatched-unchanged | invariant | runner types without batch composition configured, bindings whose flags are not a single selection token under their runner's eligibility rule (including JS-only regex constructs for regex-join runners), and sets at or below the threshold keep per-binding exit-code execution byte-identical | [[gate]] |
 | C-range-diff | invariant | when `--base <ref>` is given with `--run-tests` and no explicit file list, the changed-file set is `git diff --name-only <base> <head>`, with `--head` defaulting to `HEAD` | [[gate]] |
 | C-range-precedence | invariant | the changed-file source precedence is total: `--all-tests` disables selection, `--files` wins over `--base`, `--base` wins over the worktree diff, and the worktree diff remains the only no-flag source | [[gate]] |
 | C-range-safe | invariant | a range that yields no files or whose refs fail to resolve runs every declared contract; the gate never exits green having executed zero tests because of a degenerate range | [[gate]] |
 | C-range-unchanged | invariant | with no `--base`/`--head`, selection input, report shape, finding kinds, and exit codes are byte-identical to pre-change behavior | [[gate]] |
+| C-batch-configured | invariant | batch composition is carried per runner in `.espectacular/config.toml` under `[batch.<name>]` (selection-flag prefix, join style, structured-reporter flag); runners without batch composition configured — except vitest's built-in default — never batch; an explicit `[batch.vitest]` section overrides the built-in default; the join style composes selection tokens into one invocation by regex alternation, repeated flag, or positional arguments | [[gate]] |
 
 ## Model
 
@@ -96,16 +97,17 @@ statement: "WHEN ah check validates a spec corpus THE gate SHALL discover scenar
 | P-stale | unit | [[gate.C-derived-stale]] | a derived contract whose source row predicate is edited after sync | contract-stale is emitted and ah sync --check exits non-zero without writing |
 | P-ownership | unit | [[gate.C-sync-ownership]] | a derived contract with hand-filled tests and status, re-synced after a predicate edit | derived fields change; tests, status, and superseded_by are byte-identical |
 | P-unaffected | unit | [[gate.C-plain-unaffected]] | a corpus of plain openspec specs and Properties-less dual-format specs | discovery and check output is byte-identical to pre-change behavior |
-| P-batch-count | unit | [[gate.C-batch-threshold]] | a corpus with more than 8 vitest bindings sharing one runner | exactly one runner invocation executes for that runner type; a corpus with 8 or fewer keeps per-binding spawns |
-| P-attribution | unit | [[gate.C-batch-attribution]] | a batched contract whose pattern matches two tests where one fails | that contract emits test-failing while contracts whose matched tests all pass succeed |
-| P-zero | unit | [[gate.C-batch-matched-zero]] | a batched invocation whose JSON output contains no test matched by one contract's pattern | that contract emits no-tests-ran while the invocation's exit code does not cover it |
+| P-batch-count | unit | [[gate.C-batch-threshold]] | a corpus with more than 8 bindings sharing one runner with batch composition configured | exactly one runner invocation executes for that runner type; a corpus with 8 or fewer keeps per-binding spawns |
+| P-attribution | unit | [[gate.C-batch-attribution]] | a batched contract whose selection token matches two tests where one fails | that contract emits test-failing while contracts whose matched tests all pass succeed |
+| P-zero | unit | [[gate.C-batch-matched-zero]] | a batched invocation whose structured output contains no test matched by one contract's selection token | that contract emits no-tests-ran while the invocation's exit code does not cover it |
 | P-fallback | unit | [[gate.C-batch-fallback]] | a batched invocation whose structured output is truncated | a named fallback signal is emitted and every affected binding re-runs per-contract |
 | P-timeout | unit | [[gate.C-batch-timeout]] | batched entries declaring timeouts of 10 and 30 seconds | the invocation runs under a 30-second bound and a hang reports timed_out before fallback |
-| P-unchanged | unit | [[gate.C-unbatched-unchanged]] | a corpus of cargo and shell bindings | check output is byte-identical to pre-change behavior |
+| P-unchanged | unit | [[gate.C-unbatched-unchanged]] | a corpus of cargo and shell bindings with no batch composition configured | check output is byte-identical to pre-change behavior |
 | P-range-files | unit | [[gate.C-range-diff]] | a fixture repo where one capability's spec changes after the base commit | `ah check --run-tests --base <base-sha>` runs only that capability's contract; the other capability's contract is absent from the selection report |
 | P-range-precedence | unit | [[gate.C-range-precedence]] | the same fixture invoked with `--files`, with `--all-tests`, and with no flags | the explicit file list wins over the range; `--all-tests` runs everything; the no-flag run uses the worktree diff |
 | P-range-safe | unit | [[gate.C-range-safe]] | the fixture invoked with `--base HEAD` and with `--base not-a-ref` | both invocations run every declared contract and exit per findings, never green with zero tests executed |
 | P-range-unchanged | unit | [[gate.C-range-unchanged]] | the fixture invoked with no range flags | check output is byte-identical to pre-change behavior |
+| P-batch-configured | unit | [[gate.C-batch-configured]] | a corpus with more than 8 bindings for a non-vitest runner carrying `batch` config | exactly one invocation executes for that runner composed per its declared selection flag, join style, and reporter flag; a corpus with no `[batch]` section still batches vitest via the built-in default, an explicit `[batch.vitest]` section overrides that default, and unconfigured runners never batch |
 
 ## Non-Goals
 
@@ -116,7 +118,9 @@ statement: "WHEN ah check validates a spec corpus THE gate SHALL discover scenar
 
 ## Purpose
 The behavioral verification gate: scenario discovery, sidecar correspondence, contract schema validation, test execution with exit-code verdicts, stable JSON findings, deterministic change overlays, opt-in quality measurement, the NR archetype, and the conformance coverage matrix. Since derive-contracts-from-specodelic, the gate also derives one scenario contract per Properties row of a lint-clean dual-format spec, covers VERIFIES-linked scenarios via that property's contract, and detects derived-contract drift against the source row hash.
+
 ## Requirements
+
 ### Requirement: Scenario Discovery
 The system SHALL discover OpenSpec scenarios from `#### Scenario:` headings in `spec.md` files, including dual-format files that additionally carry the specodelic four-layer grammar, deduplicating section-sync mirrors and ignoring structured layers.
 
@@ -261,7 +265,7 @@ The system SHALL validate per-scenario TOML contracts before running tests. Cont
 - **VERIFIES** [[gate.P-schema]]
 
 ### Requirement: Test Runner Execution
-The system SHALL run every declared test binding and derive each binding's execution verdict from its command's exit code, or, when eligible bindings of one structured-output runner are batched into a single invocation, from that invocation's structured per-test output.
+The system SHALL run every declared test binding and derive each binding's execution verdict from its command's exit code, or, when eligible bindings of one runner with batch composition configured are batched into a single invocation, from that invocation's structured per-test output.
 
 #### Scenario: Run configured unit test
 - **GIVEN** `.espectacular/config.toml` maps `unit` to `["uv", "run", "pytest"]`
@@ -323,20 +327,42 @@ The system SHALL run every declared test binding and derive each binding's execu
 - **VERIFIES** [[gate.P-execution]]
 
 #### Scenario: Batch eligible bindings into one invocation
-- **GIVEN** more than 8 contracts declare bindings for one runner type with structured-reporter support and pattern-only flags
+- **GIVEN** more than 8 contracts declare bindings for one runner type with batch composition configured and single-selection-token flags
 - **WHEN** a user runs `ah check --run-tests`
-- **THEN** exactly one runner invocation executes for that runner type with an OR-joined pattern and the structured reporter
+- **THEN** exactly one runner invocation executes for that runner type composed from its declared selection flag, join style, and structured-reporter flag
 - **VERIFIES** [[gate.P-batch-count]]
 
+#### Scenario: Configured non-vitest runner batches
+- **GIVEN** `.espectacular/config.toml` declares a `[batch.<name>]` composition (selection flag, join style, structured-reporter flag) for a non-vitest runner
+- **AND** more than 8 contracts declare single-selection-token bindings for that runner
+- **WHEN** a user runs `ah check --run-tests`
+- **THEN** exactly one invocation executes for that runner type with the declared reporter
+- **AND** each contract's verdict derives from the structured per-test output
+- **VERIFIES** [[gate.P-batch-configured]]
+
+#### Scenario: Vitest batches without batch config
+- **GIVEN** more than 8 contracts declare `--testNamePattern` bindings for vitest
+- **AND** `.espectacular/config.toml` declares no `[batch]` section
+- **WHEN** a user runs `ah check --run-tests`
+- **THEN** vitest batches exactly as before this change via its built-in default composition
+- **VERIFIES** [[gate.P-batch-configured]]
+
+#### Scenario: Explicit vitest batch config overrides the built-in default
+- **GIVEN** `.espectacular/config.toml` declares `[batch.vitest]` with a composition different from the built-in default
+- **AND** more contracts than the threshold declare single-selection-token bindings for vitest
+- **WHEN** a user runs `ah check --run-tests`
+- **THEN** vitest composes its batched invocation from the explicit section, not the built-in default
+- **VERIFIES** [[gate.P-batch-configured]]
+
 #### Scenario: Attribute batched contract from structured output
-- **GIVEN** a batched contract whose pattern matches two tests where one fails
+- **GIVEN** a batched contract whose selection token matches two tests where one fails
 - **WHEN** a user runs `ah check --run-tests`
 - **THEN** that contract emits a `test-failing` execution finding
 - **AND** contracts whose matched tests all passed succeed
 - **VERIFIES** [[gate.P-attribution]]
 
 #### Scenario: Matched-zero batched contract still fails
-- **GIVEN** a batched invocation whose structured output contains no test matched by one contract's pattern
+- **GIVEN** a batched invocation whose structured output contains no test matched by one contract's selection token
 - **WHEN** a user runs `ah check --run-tests`
 - **THEN** that contract emits a `no-tests-ran` execution finding
 - **AND** the batched invocation's exit code does not cover it
@@ -357,7 +383,7 @@ The system SHALL run every declared test binding and derive each binding's execu
 - **VERIFIES** [[gate.P-timeout]]
 
 #### Scenario: Unbatched runners unchanged
-- **GIVEN** a corpus of cargo and shell bindings
+- **GIVEN** a corpus of cargo and shell bindings where no batch composition is configured for either runner
 - **WHEN** a user runs `ah check --run-tests`
 - **THEN** each binding spawns per-contract with exit-code verdicts
 - **AND** the check output is byte-identical to pre-change behavior
@@ -787,4 +813,3 @@ The system SHALL derive the `ah check --run-tests` changed-file set from the com
 - **THEN** the structural gate validates the full deployed scope exactly as without the flag
 - **AND** no contract tests run and no selection report is produced
 - **VERIFIES** [[gate.P-range-precedence]]
-
