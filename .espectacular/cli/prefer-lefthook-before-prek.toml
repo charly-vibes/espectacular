@@ -1,0 +1,6 @@
+id = "prefer-lefthook-before-prek"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

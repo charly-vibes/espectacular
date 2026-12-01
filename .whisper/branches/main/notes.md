@@ -52,3 +52,24 @@
   - v0.12.0 RELEASED (d362dfa): CHANGELOG [0.12.0] (range selection PR#48, GH#46/47/34 fixes, internal refactors), version bumps Cargo/lock/config pin/llm.txt. Release run 38626194158 green: 6 assets + checksums, crates.io 0.12.0, tap ah.rb + scoop ah.json v0.12.0 pushed. Docs tag-run failure = benign env-protection (tag can't deploy; main-run deployed same commit). Local ah refreshed 0.11.0→0.12.0 via just install.
   - Board empty; all GH issues closed except #40 (batching, fix shipped — close after tambor re-measure) and dwc (pretender bugs, transfer HITL). Unanchored-pattern residual (GH#46 body) still unfiled (HITL).
   - NEXT: close GH#40 after tambor confirms fallback rate zero on 0.12.0; dwc transfer decision; unanchored-pattern ticket; maybe ah doctor duplicate-gate diagnostic (GH#47 suggestion).
+- 2026-11-30T22:01:43Z [id:7c5eaa9c8ae0b84a383b2be29451030f6134e129a880427b447aa53dd9eee32b] (#resume-espectacular-eo0) Format: 1
+  Timestamp: 2026-11-30T21:58:00Z
+  Repo: cv/charly-vibes/espectacular
+  Branch: main @ 6f5488f (v0.12.5 released from here); work branch eo0-generalize-runner-batching @ 77d532a (pushed)
+  Session: 01a22e2f-3a1d-72ec-a1e9-ba3a6d489228
+  Task: espectacular-eo0 — generalize runner-batched execution beyond vitest
+  Previous entry: none
+  
+  Objective: config-driven batching for any runner via top-level [batch.<name>] config (selection prefix, join=regex|repeat|positional, reporter flag); built-in vitest default keeps today's argv byte-identical; explicit [batch.vitest] overrides; unconfigured runners never batch.
+  
+  Current phase: green — cycle 1 of 6 SHIPPED on branch eo0-generalize-runner-batching (commits 814f323 plan, 4b1a9b7 cycle-1 green, c85cb52 ro5u fix, f42e3b4 beads, 77d532a wai handoff). Config parsing green: BatchComposition{selection,join,reporter}+JoinStyle on Config, serde-default empty map, 21/21 config tests, all pre-commit gates green. Separately: v0.12.5 released from main (genesis 0.15 pin + wild contract bundle; first Publish attempt failed on wild-vibes 0.2.1 pin — 0.2.1 does not exist on crates.io — fixed to 0.2.0, retagged; crates.io and GH release verified live, assets include contract bundle + provenance).
+  
+  Exact next action: cycle 2 RED — tasks.md 2.1: generalize src/batching/eligibility.rs batchable_pattern(entry) -> batchable(entry, composition) admitting single-selection-token flags for all three join styles (JS-only-regex guard ONLY for join=regex; empty token rejected; selection prefix may be empty for positional). Start a fresh tdd-ro5 run for the cycle.
+  
+  Decisions/constraints: design D1 amended during cycle-1 RED — surface is top-level [batch.<name>], NOT the originally proposed [runners.batch.<name>] (TOML nests it under the runners argv map; "batch" would parse as a runner name); spec delta + proposal reworded to match (committed on branch). Attribution rematch must regex-escape tokens for non-regex joins. Mis-declared join = loud false failures via matched-zero, never false passes (proposal config-author responsibility; smoke-verify = task 6.2). BATCH_THRESHOLD stays 8. pretender baseline: 12 standing findings adopted on touched files (committed; do not re-adopt blindly). AUTHORIZATION LIMITS: push to main/branch + release v0.12.5 were explicitly granted this session; further pushes (cycle-2 commits, PR/merge to main) need new human instruction. Ticket creation needs HITL confirmation.
+  
+  Ownership: espectacular-eo0 claimed (in_progress) — KEEP claim: cycle 1 committed; bd-primary resume note recorded on ticket. Downstream consumers bogart-zkf4 + testaruda-yly9 sequenced behind eo0. Untracked openspec/project.md belongs to espectacular-dxy, do not commit with eo0 work.
+  
+  Validation: cargo test --bin ah config:: = 21 passed 0 failed; ah check --changes generalize-runner-batched-execution = 0 findings; just test-full = 598 passed pre-release. Unknowns: e2e synthetic non-vitest runner fixture shape (cycle 4) not yet designed.
+  
+  Refs: openspec/changes/generalize-runner-batched-execution/ (tasks.md authoritative, 3/18 checked); design D1-D6; staged contracts .espectacular/changes/generalize-runner-batched-execution/gate/ (7 files incl. override scenario); handoff .wai/projects/espectacular/handoffs/2026-11-30-session-end.md.

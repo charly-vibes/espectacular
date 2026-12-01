@@ -1,0 +1,6 @@
+id = "signal-drift-to-ci-with-a-non-zero-exit"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

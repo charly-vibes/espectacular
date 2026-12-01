@@ -1,0 +1,6 @@
+id = "stub-existing-deployed-scenarios"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

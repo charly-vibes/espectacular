@@ -1,0 +1,124 @@
+{
+  "ddl_version": "0.12.0",
+  "migration_state": "none",
+  "tools": {
+    "wai": {
+      "installed": "2026.12.1",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "wild": {
+      "installed": "0.2.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "pretender": {
+      "installed": "0.13.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "podras": {
+      "installed": "0.3.1",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "testaruda": {
+      "installed": "0.5.11",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "kaya": {
+      "installed": "0.4.1",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "turu": {
+      "installed": "0.11.2",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "vampiro": {
+      "installed": "0.6.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "ah": {
+      "installed": "0.13.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "bd": {
+      "installed": "1.3.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "dont": {
+      "installed": "0.4.2",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "funkalization": {
+      "installed": "0.1.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "bajan": {
+      "installed": "0.4.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "openspec": {
+      "installed": "1.15.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "sad": {
+      "installed": "0.2.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "incitaciones": {
+      "installed": "0.10.4",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    },
+    "specodelic": {
+      "installed": "0.15.0",
+      "source": "pre-existing install (reconciled by ddl init)",
+      "status": "installed",
+      "compatible": ">=0.0.0"
+    }
+  },
+  "inited": [
+    "pretender",
+    "sad",
+    "testaruda",
+    "vampiro",
+    "openspec",
+    "ah",
+    "incitaciones",
+    "turu",
+    "specodelic",
+    "funkalization",
+    "wild",
+    "bajan",
+    "podras",
+    "kaya"
+  ]
+}

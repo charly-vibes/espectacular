@@ -1,0 +1,6 @@
+id = "no-detection-signal-fails-to-select-an-adapter"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

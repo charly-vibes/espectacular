@@ -54,3 +54,22 @@
 # - github.repo
 
 no-db: true
+# ddl-ticket-schema:start
+# Ticket metadata schema — bd refuses bd create / bd update when a
+# required metadata field is missing or violates this schema. Write-once:
+# edit this span to change the schema; `ddl init --gates` never rewrites
+# an existing span.
+validation:
+  metadata:
+    mode: error
+    fields:
+      lane:
+        type: enum
+        required: true
+        values: [afk, hitl, design, review]
+      estimate_minutes:
+        type: int
+        required: true
+        min: 5
+        max: 240
+# ddl-ticket-schema:end

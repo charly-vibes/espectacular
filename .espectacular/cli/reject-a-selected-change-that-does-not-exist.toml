@@ -1,0 +1,6 @@
+id = "reject-a-selected-change-that-does-not-exist"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

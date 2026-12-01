@@ -1,0 +1,6 @@
+id = "missing-spk-binary-is-advisory-only"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

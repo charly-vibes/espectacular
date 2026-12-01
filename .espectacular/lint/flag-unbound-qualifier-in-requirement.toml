@@ -1,0 +1,6 @@
+id = "flag-unbound-qualifier-in-requirement"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

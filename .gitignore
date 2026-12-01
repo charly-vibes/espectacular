@@ -32,3 +32,10 @@ docs/src/https:/
 
 # tool data dirs (managed by `ddl init --gates`)
 .pretender/
+.vampiro/
+
+# tool data dirs (managed by `ddl init --gates`)
+
+# ddl: tracked beads export negates the global ignore (DDL-9kz.2)
+!.beads/
+.beads/embeddeddolt/

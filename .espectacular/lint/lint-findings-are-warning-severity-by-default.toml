@@ -1,0 +1,6 @@
+id = "lint-findings-are-warning-severity-by-default"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

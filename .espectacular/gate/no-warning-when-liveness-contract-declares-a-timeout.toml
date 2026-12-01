@@ -1,0 +1,6 @@
+id = "no-warning-when-liveness-contract-declares-a-timeout"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

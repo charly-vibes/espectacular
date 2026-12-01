@@ -1,0 +1,6 @@
+id = "quality-findings-carry-no-scenario-prose-and-never-fail-the-gate"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"

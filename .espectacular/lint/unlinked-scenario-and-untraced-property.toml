@@ -1,0 +1,6 @@
+id = "unlinked-scenario-and-untraced-property"
+description = ""
+archetype = "PF"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
