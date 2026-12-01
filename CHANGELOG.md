@@ -7,6 +7,42 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.13.0] — 2026-11-30
+
+### Added
+
+- **Config-driven batching beyond vitest** — any runner can batch now: a
+  top-level `[batch.<name>]` table in `.espectacular/config.toml` declares
+  the composition per runner (`selection` selection-flag prefix, `join` =
+  `regex` | `repeat` | `positional`, `reporter` structured-output flag).
+  Bindings whose flags are exactly `selection + token` batch into ONE
+  composed invocation above the per-runner threshold (8); each contract's
+  verdict is attributed from the invocation's structured output.
+  Unconfigured runners never batch; vitest keeps its built-in default
+  (`--testNamePattern=` / `regex` / `--reporter=json`) with zero config, and
+  an explicit `[batch.vitest]` section overrides it.
+- **Literal-join attribution by exact match** — `repeat` and `positional`
+  tokens re-match the structured report by exact `fullName` equality, so a
+  token cannot inherit a differently-named test's verdict; a repeat
+  selection ending in whitespace composes as two argv elements per token
+  (`--var`, value).
+- **Batch config validation** — `batch.<name>.selection` must end at a
+  token delimiter and an empty selection is positional-only; an empty
+  `reporter` is rejected — all at config load, like other malformed config.
+
+### Changed
+
+- **`openspec validate --strict` scoped to deployed specs** — active change
+  deltas keep the mandatory dual-format half without failing strict delta
+  validation (`spec-authoring/p-open-half` contract now runs
+  `openspec validate --specs --strict`); surfaced by the first spec change
+  since the dual-format migration (generalize-runner-batched-execution).
+
+### Fixed
+
+- Staged contract `vitest-batches-without-batch-config` bound to a test
+  filter matching zero tests; pointed at its actual covering e2e test.
+
 ## [0.12.5] — 2026-11-30
 
 ### Changed
