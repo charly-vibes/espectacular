@@ -7,37 +7,67 @@ use crate::cli::{to_json_envelope_with_ok, EnvelopeKind};
 use std::io::Write;
 use std::path::Path;
 
+/// Inputs of `ah check` gathered from the CLI, passed as one struct to
+/// keep the handler's parameter list small.
+pub struct CheckSelection {
+    pub changes: Vec<String>,
+    pub run_tests: bool,
+    pub files: Vec<String>,
+    pub all_tests: bool,
+    pub base: Option<String>,
+    pub head: Option<String>,
+    pub json: bool,
+}
+
+impl CheckSelection {
+    /// Build from the `Command::Check` destructured fields plus `--json`;
+    /// keeps the `run()` match arm in main.rs within its line budget.
+    pub fn new(
+        (changes, run_tests, files, all_tests, base, head): (
+            Vec<String>,
+            bool,
+            Vec<String>,
+            bool,
+            Option<String>,
+            Option<String>,
+        ),
+        json: bool,
+    ) -> Self {
+        Self {
+            changes,
+            run_tests,
+            files,
+            all_tests,
+            base,
+            head,
+            json,
+        }
+    }
+}
+
 /// Handle `ah check`.
-pub fn run_check_command(
-    changes: Vec<String>,
-    run_tests: bool,
-    files: Vec<String>,
-    all_tests: bool,
-    base: Option<String>,
-    head: Option<String>,
-    json: bool,
-) -> anyhow::Result<()> {
+pub fn run_check_command(sel: CheckSelection) -> anyhow::Result<()> {
     let repo_root = std::env::current_dir()?;
     // Selection input (espectacular-0k8): explicit --files wins;
     // then the --base commit range (C-range-diff); otherwise the
     // worktree git diff supplies the changed-file set. Degenerate
     // ranges fall back to the empty set, which runs everything.
-    let changed_files = if !files.is_empty() || !run_tests || all_tests {
-        files.clone()
-    } else if let Some(base) = base.as_deref() {
-        let head = head.as_deref().unwrap_or("HEAD");
+    let changed_files = if !sel.files.is_empty() || !sel.run_tests || sel.all_tests {
+        sel.files.clone()
+    } else if let Some(base) = sel.base.as_deref() {
+        let head = sel.head.as_deref().unwrap_or("HEAD");
         changed_files_from_range(&repo_root, base, head)
     } else {
         changed_files_from_git(&repo_root)?
     };
     let report = check::run_check_with_selection(
         &repo_root,
-        &changes,
-        run_tests,
+        &sel.changes,
+        sel.run_tests,
         &changed_files,
-        all_tests,
+        sel.all_tests,
     )?;
-    emit_check_result(&report, run_tests, json)
+    emit_check_result(&report, sel.run_tests, sel.json)
 }
 
 /// Emit the verdict (JSON envelope or human report) and exit per the
@@ -67,24 +97,15 @@ fn has_blocking_findings(report: &check::CheckOutput) -> bool {
 }
 
 /// Changed files across the commit range <base>..<head> (two-dot snapshot
-/// diff, testaruda-jdw5 / C-range-diff), repo-relative. Degenerate ranges —
-/// an unresolvable ref or an empty diff — yield an empty set, which the
-/// Layer-1 fallback runs as a full run (C-range-safe / design D2): the gate
-/// must never pass with zero executed tests because of a range it cannot
+/// diff, testaruda-jdw5 / C-range-diff), repo-relative. Delegates to
+/// `genesis::git::changed_files_between` (espectacular-o77), which also
+/// unquotes `core.quotePath` output. Degenerate ranges — an unresolvable
+/// ref or an empty diff — yield an empty set, which the Layer-1 fallback
+/// runs as a full run (C-range-safe / design D2): the gate must never
+/// pass with zero executed tests because of a range it cannot
 /// distinguish from "nothing changed".
 fn changed_files_from_range(repo_root: &Path, base: &str, head: &str) -> Vec<String> {
-    let output = std::process::Command::new("git")
-        .args(["diff", "--name-only", base, head])
-        .current_dir(repo_root)
-        .output();
-    match output {
-        Ok(out) if out.status.success() => String::from_utf8_lossy(&out.stdout)
-            .lines()
-            .map(|l| l.trim().to_string())
-            .filter(|l| !l.is_empty())
-            .collect(),
-        _ => Vec::new(),
-    }
+    genesis::git::changed_files_between(repo_root, base, head).unwrap_or_default()
 }
 
 /// Worktree changed files (staged + unstaged vs HEAD), repo-relative.

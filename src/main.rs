@@ -65,9 +65,10 @@ fn run(cli: Cli) -> anyhow::Result<()> {
             all_tests,
             base,
             head,
-        } => {
-            cmd_check::run_check_command(changes, run_tests, files, all_tests, base, head, cli.json)
-        }
+        } => cmd_check::run_check_command(cmd_check::CheckSelection::new(
+            (changes, run_tests, files, all_tests, base, head),
+            cli.json,
+        )),
         Command::Doctor { enable } => cmd_misc::run_doctor_command(enable, cli.json),
         Command::Feedback {
             kind,
