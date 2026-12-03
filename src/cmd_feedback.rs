@@ -37,6 +37,7 @@ fn create_feedback_issue(
         title: format!("[ah] {kind}: auto-reported"),
         body: body.clone(),
         labels: labels_for(kind),
+        host: None,
         dry_run,
     };
 
