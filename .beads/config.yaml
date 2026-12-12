@@ -60,16 +60,19 @@ no-db: true
 # edit this span to change the schema; `ddl init --gates` never rewrites
 # an existing span.
 validation:
+  on-close: error
   metadata:
     mode: error
     fields:
       lane:
         type: enum
-        required: true
+        required: false
+        unless: epic
         values: [afk, hitl, design, review]
       estimate_minutes:
         type: int
-        required: true
+        required: false
+        unless: epic
         min: 5
         max: 240
 # ddl-ticket-schema:end

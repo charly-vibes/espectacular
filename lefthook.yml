@@ -17,6 +17,22 @@ pre-commit:
       run: pretender check --staged --mode gate
     ddl-spk-lint:
       run: spk lint openspec
+    ddl-close-evidence:
+      run: |
+        set -eu
+        # The scan must see the POST-export index (DDL-c0a9.12): lefthook gives no
+        # ordering guarantee under `parallel: true` (`priority` only orders when
+        # `parallel: false` or `piped: true`), so the gate re-exports itself.
+        if git ls-files --error-unmatch -- .beads/issues.jsonl >/dev/null 2>&1; then
+          if command -v bd >/dev/null 2>&1; then
+            if bd export -o .beads/issues.jsonl 2>/dev/null; then
+              git add -f .beads/issues.jsonl 2>/dev/null || echo "close-evidence: could not stage the refreshed export — gating the index as-is" >&2
+            else
+              echo "close-evidence: bd export failed — gating the staged export as-is" >&2
+            fi
+          fi
+        fi
+        ddl gates close-evidence --staged
     ddl-brief-drift:
       run: |
         set -eu
@@ -96,7 +112,7 @@ pre-commit:
           fi
           # Spliced by render_brief_drift_command: the shared ordering sentence,
           # shell-single-quoted so its backticks are never command substitution.
-          printf 'brief-drift: %s\n' 'Run `ddl status --refresh` — it regenerates the brief render (podras brief --write), updates the tracked export (.beads/issues.jsonl), and rewrites the status record; then re-commit.' >&2
+          printf 'brief-drift: %s\n' 'Run `ddl status --refresh` — it updates the tracked export (.beads/issues.jsonl), regenerates the brief render (podras brief --write) from it, and rewrites the status record; then re-commit.' >&2
           exit 1
         fi
         echo "brief-drift: $md and $json match a fresh render at $as_of"
@@ -132,3 +148,10 @@ pre-push:
     test:
       # Run only affected tests via testaruda --safe (falls back to cargo test)
       run: testaruda select --safe --base origin/main --head HEAD
+
+commit-msg:
+  commands:
+    # ddl:managed:start (commit-msg)
+    ddl-commit-citation:
+      run: ddl gates commit-citation {1}
+    # ddl:managed:end (commit-msg)

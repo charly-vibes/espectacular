@@ -2,21 +2,21 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-01T21:55:40.012144672+00:00",
+  "generated_at": "2026-12-12T14:18:42.875031708+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-01T21:55:38.688810846+00:00",
-        "staleness": "stale",
+        "observed_at": "2026-12-12T14:18:41.948805434+00:00",
+        "staleness": "fresh",
         "payload": {
-          "cli_version": "0.3.1",
+          "cli_version": "0.4.0",
           "data": {
-            "as_of": "2026-12-01",
+            "as_of": "2026-12-12",
             "blocked": [
               {
-                "age_days": 15,
+                "age_days": 26,
                 "blocked_by": [
                   "espectacular-z1r"
                 ],
@@ -28,7 +28,7 @@
                 "title": "Implement Hegel property tests"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.1"
                 ],
@@ -40,7 +40,7 @@
                 "title": "kaya record gates: hooks, CI parity, record-lag"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.5"
                 ],
@@ -52,7 +52,7 @@
                 "title": "kaya publication: generated dossier in docs + link check"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.6"
                 ],
@@ -64,7 +64,7 @@
                 "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement"
               },
               {
-                "age_days": 15,
+                "age_days": 26,
                 "blocked_by": [
                   "espectacular-dxy"
                 ],
@@ -81,23 +81,23 @@
               "updated_at": "2026-11-18T21:12:08.993748686Z"
             },
             "focus": [],
-            "generated_at": "2026-12-01T21:55:38.630709391Z",
-            "head_sha": "d992ae8849fc01e9db57724bc31ca7f804e9c419",
+            "generated_at": "2026-12-12T14:18:41.871116835Z",
+            "head_sha": "1aa7c14bf28843b55ce1c0c15d0db6357e08ec57",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 30 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 10f885847f0fd96bc04bef32b4af6337d306c198 (chore(gates): render the managed gate block from .ddl/config.toml); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 36559619631c8265db1cf7b5205ca5ff3695677c (refactor(hooks): retire 5sm.3 lefthook-wiring fork onto genesis::git_hooks 0.14 (genesis-5sm.3)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 62775cfbfa2ec7cce376cd5888708abce46e4f90 (chore: dogfood podras — managed block, curation scaffold, committed brief); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 671906dd77876e48af0f289d34cdc8efb63e1039 (fix(runner): keep runner result blocks when truncating the output tail); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 78bd58ef760a33352716ff9623b9fe59bd40a6ee (chore(wai): session handoff + whisper repo notes for the v0.12.4 dir-mode lint work); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 88f92bc8de56fd9b22fd442056c2d385cc648b4b (chore(openspec): adopt the 2.1 artifact layout); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b4b1295a2bc1301863e6726d0e3412744617b199 (chore(openspec): end config.yaml with a newline); c1caed878ed427f414e7ace4277b8c60388a2d60 (chore(release): v0.12.3); c286c508a6b7a46be45fc346abb097eac0fc047e (chore(openspec): migrate project.md into config.yaml; pin 2.1.0); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fa22b0aee9a9834d2662d7aaf94410f39542526c (refactor: adopt genesis 0.15 — atomic fs writes, remote_key for extract_repository (genesis-mqt, genesis-jxg.3)); fdb7f7db6fb7c661755c433cf6ef51a8b8b3b134 (feat(release): attach wild contract bundle to releases (bd wild-39w))",
+              "reason": "orphan_commits: 25 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "30 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 10f885847f0fd96bc04bef32b4af6337d306c198 (chore(gates): render the managed gate block from .ddl/config.toml); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 36559619631c8265db1cf7b5205ca5ff3695677c (refactor(hooks): retire 5sm.3 lefthook-wiring fork onto genesis::git_hooks 0.14 (genesis-5sm.3)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 62775cfbfa2ec7cce376cd5888708abce46e4f90 (chore: dogfood podras — managed block, curation scaffold, committed brief); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 671906dd77876e48af0f289d34cdc8efb63e1039 (fix(runner): keep runner result blocks when truncating the output tail); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 78bd58ef760a33352716ff9623b9fe59bd40a6ee (chore(wai): session handoff + whisper repo notes for the v0.12.4 dir-mode lint work); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 88f92bc8de56fd9b22fd442056c2d385cc648b4b (chore(openspec): adopt the 2.1 artifact layout); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b4b1295a2bc1301863e6726d0e3412744617b199 (chore(openspec): end config.yaml with a newline); c1caed878ed427f414e7ace4277b8c60388a2d60 (chore(release): v0.12.3); c286c508a6b7a46be45fc346abb097eac0fc047e (chore(openspec): migrate project.md into config.yaml; pin 2.1.0); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fa22b0aee9a9834d2662d7aaf94410f39542526c (refactor: adopt genesis 0.15 — atomic fs writes, remote_key for extract_repository (genesis-mqt, genesis-jxg.3)); fdb7f7db6fb7c661755c433cf6ef51a8b8b3b134 (feat(release): attach wild contract bundle to releases (bd wild-39w))"
+                  "reason": "25 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
                 }
               ],
               "status": "amber"
             },
             "in_flight": [
               {
-                "age_days": 15,
+                "age_days": 26,
                 "blocked_by": [
                   "espectacular-z1r"
                 ],
@@ -109,7 +109,7 @@
                 "title": "Implement Hegel property tests"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-au1",
@@ -119,7 +119,7 @@
                 "title": "Adopt kaya: research record as the single source of truth"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-au1.1",
@@ -129,7 +129,7 @@
                 "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.1"
                 ],
@@ -141,7 +141,7 @@
                 "title": "kaya record gates: hooks, CI parity, record-lag"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.5"
                 ],
@@ -153,7 +153,7 @@
                 "title": "kaya publication: generated dossier in docs + link check"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [
                   "espectacular-au1.6"
                 ],
@@ -165,7 +165,7 @@
                 "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement"
               },
               {
-                "age_days": 4,
+                "age_days": 15,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-dxy",
@@ -175,7 +175,7 @@
                 "title": "P1: Upgrade value proposition to falsifiable VP in README, AGENTS.md, openspec"
               },
               {
-                "age_days": 15,
+                "age_days": 26,
                 "blocked_by": [
                   "espectacular-dxy"
                 ],
@@ -187,7 +187,65 @@
                 "title": "docs: apply README front-door standard v0.4 (§5.1)"
               },
               {
-                "age_days": 15,
+                "age_days": 1,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "espectacular-k3c",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "epic: EGRP frozen acceptance specs — core-scenario hash, derived section, manual scenarios (EGRP G0 / Q2)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [
+                  "espectacular-k3c.1"
+                ],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.2",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "ah check: core-scenario hash + signed-record verification (EGRP G0) (slice 1)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [
+                  "espectacular-k3c.1"
+                ],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.3",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "ah check: non-manual core scenario without bound passing test fails (EGRP G0) (slice 1)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [
+                  "espectacular-k3c.2"
+                ],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.4",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "ah check: derived-section exclusion + re-sign revision flow (EGRP G0) (slice 2)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [
+                  "espectacular-k3c.3"
+                ],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.5",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "ah check: emit `manual: true` scenarios as a checklist in the JSON envelope for the wai digest (slice 2)"
+              },
+              {
+                "age_days": 26,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-z1r",
@@ -195,12 +253,22 @@
                 "reason": null,
                 "status": "open",
                 "title": "Research: Hegel property-based testing plan (antithesis-research)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.1",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "DESIGN: frozen-core spec format — signature record, core hash, derived section, `manual: true` (EGRP G0)"
               }
             ],
             "needs_retriage": [],
             "next": [
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-au1",
@@ -210,7 +278,7 @@
                 "title": "Adopt kaya: research record as the single source of truth"
               },
               {
-                "age_days": 6,
+                "age_days": 17,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-au1.1",
@@ -220,7 +288,17 @@
                 "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally"
               },
               {
-                "age_days": 15,
+                "age_days": 1,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "espectacular-k3c",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "epic: EGRP frozen acceptance specs — core-scenario hash, derived section, manual scenarios (EGRP G0 / Q2)"
+              },
+              {
+                "age_days": 26,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "espectacular-z1r",
@@ -228,56 +306,66 @@
                 "reason": null,
                 "status": "open",
                 "title": "Research: Hegel property-based testing plan (antithesis-research)"
+              },
+              {
+                "age_days": 1,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "espectacular-k3c.1",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "DESIGN: frozen-core spec format — signature record, core hash, derived section, `manual: true` (EGRP G0)"
               }
             ],
             "parked": [],
             "purpose_lite": null,
             "recent": [
               {
-                "committed_at": "2026-12-01T00:21:07Z",
+                "committed_at": "2026-12-11T16:04:19Z",
                 "outcome": null,
-                "sha": "d992ae8849fc01e9db57724bc31ca7f804e9c419",
-                "subject": "chore(beads): close espectacular-eo0 — merged, archived, released v0.13.0"
+                "sha": "1aa7c14bf28843b55ce1c0c15d0db6357e08ec57",
+                "subject": "beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket"
               },
               {
-                "committed_at": "2026-12-01T00:09:10Z",
+                "committed_at": "2026-12-11T14:47:41Z",
                 "outcome": null,
-                "sha": "4aa807f962319d5e53044934a9fe769b1b9c162e",
-                "subject": "chore: release v0.13.0 — config-driven batching beyond vitest"
+                "sha": "86177f5ece965269f9ce0359aa5735503bd8339f",
+                "subject": "beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)"
               },
               {
-                "committed_at": "2026-12-01T00:07:43Z",
+                "committed_at": "2026-12-11T14:34:07Z",
                 "outcome": null,
-                "sha": "86134dcec76df157d2a83b0f849280ab41698f30",
-                "subject": "chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed"
+                "sha": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+                "subject": "beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered)"
               },
               {
-                "committed_at": "2026-11-30T23:57:02Z",
+                "committed_at": "2026-12-03T21:41:33Z",
                 "outcome": null,
-                "sha": "79e98654bad2bbc61365b0509b28d18cbe515588",
-                "subject": "merge eo0: generalize runner-batched execution beyond vitest"
+                "sha": "c7dbe2f41a639be7e639dcd13f3cabe2d69e8822",
+                "subject": "deps: genesis-vibes 0.17 — CreateIssueOptions.host field"
               },
               {
-                "committed_at": "2026-11-30T23:33:30Z",
+                "committed_at": "2026-12-03T19:26:59Z",
                 "outcome": null,
-                "sha": "f4be286b68a201a6471bcc831b0437b31fdb2096",
-                "subject": "chore(beads): eo0 note — 5.2 green, tasks.md 18/18"
+                "sha": "b1e290cf2ca2bb64180e410fe1dfc5e801bdb037",
+                "subject": "refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "c0e7c3f16fe25d465a70daf0f0f3e1cb4339ed2633eecfcfb2ea7362e2aaaeb8",
+            "source_hash": "2e1e72ac216b3aa03bfaddb091dec49272d3a84b5ceed3ea80970f1e6d6c4523",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-01T00:21:07Z",
+                "observed_at": "2026-12-11T16:03:12Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-01T00:21:07Z",
+                "observed_at": "2026-12-11T16:04:19Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -299,13 +387,14 @@
                 "detail": null,
                 "name": "curation",
                 "observed_at": "2026-11-18T21:12:08.993748686Z",
-                "staleness": "fresh",
+                "staleness": "stale",
                 "status": "present"
               }
             ],
             "truncation": {
               "applied": true,
               "omitted_counts": {
+                "blocked": 4,
                 "recent": 195
               }
             },
@@ -325,9 +414,242 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-01T21:55:39.473132532+00:00",
-        "staleness": "fresh",
+        "observed_at": "2026-12-12T14:18:42.674626982+00:00",
+        "staleness": "stale",
         "payload": [
+          {
+            "acceptance_criteria": "- JSON envelope contains the manual list; humans/digest can consume it.",
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:44:00Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-11T14:44:00Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c",
+                "issue_id": "espectacular-k3c.5",
+                "metadata": "{}",
+                "type": "parent-child"
+              },
+              {
+                "created_at": "2026-12-11T14:44:00Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c.3",
+                "issue_id": "espectacular-k3c.5",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "## Why\nSplit from espectacular-k3c.3 (issue-review PRE-006: one session per ticket).\nParent context: see espectacular-k3c.3 description.\n\n## Behaviour\nah check: emit `manual: true` scenarios as a checklist in the JSON envelope for the wai digest (slice 2)\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md).",
+            "estimated_minutes": 60,
+            "id": "espectacular-k3c.5",
+            "issue_type": "task",
+            "labels": [
+              "complexity:m",
+              "egrp",
+              "g0",
+              "phase-3"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 60,
+              "files": [
+                "src/report.rs",
+                "tests/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "[issue-review 2026-12-11]\nRed gate (write/observe first): `envelope_lists_manual_scenarios` via `cargo test`\nRegression suite (pass-to-pass): `cargo test` full run must stay green.",
+            "owner": "charly.vibes@proton.me",
+            "parent": "espectacular-k3c",
+            "priority": 1,
+            "status": "open",
+            "title": "ah check: emit `manual: true` scenarios as a checklist in the JSON envelope for the wai digest (slice 2)",
+            "updated_at": "2026-12-11T16:03:12Z"
+          },
+          {
+            "acceptance_criteria": "- Adding a derived scenario passes; new signed revision passes; core edit without revision fails.",
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:43:58Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-11T14:43:58Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c",
+                "issue_id": "espectacular-k3c.4",
+                "metadata": "{}",
+                "type": "parent-child"
+              },
+              {
+                "created_at": "2026-12-11T14:43:58Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c.2",
+                "issue_id": "espectacular-k3c.4",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "## Why\nSplit from espectacular-k3c.2 (issue-review PRE-006: one session per ticket).\nParent context: see espectacular-k3c.2 description.\n\n## Behaviour\nah check: derived-section exclusion + re-sign revision flow (EGRP G0) (slice 2)\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md).",
+            "estimated_minutes": 90,
+            "id": "espectacular-k3c.4",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "egrp",
+              "g0",
+              "phase-3"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 90,
+              "files": [
+                "src/check/",
+                "tests/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "[issue-review 2026-12-11]\nRed gate (write/observe first): `derived_scenario_addition_does_not_trip_freeze` via `cargo test`\nRegression suite (pass-to-pass): `cargo test` full run must stay green.",
+            "owner": "charly.vibes@proton.me",
+            "parent": "espectacular-k3c",
+            "priority": 1,
+            "status": "open",
+            "title": "ah check: derived-section exclusion + re-sign revision flow (EGRP G0) (slice 2)",
+            "updated_at": "2026-12-11T16:03:11Z"
+          },
+          {
+            "acceptance_criteria": "- Tests for bound/unbound/manual cases; envelope contains the manual list.",
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:33:22Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-11T14:33:22Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c",
+                "issue_id": "espectacular-k3c.3",
+                "metadata": "{}",
+                "type": "parent-child"
+              },
+              {
+                "created_at": "2026-12-11T14:33:22Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c.1",
+                "issue_id": "espectacular-k3c.3",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 1,
+            "description": "## Why\nPrevents agents quietly pushing hard scenarios to the human: an unmarked core scenario without automated binding fails.\n\n## Behaviour\n- Unbound or failing non-manual core scenario → finding; `manual: true` scenarios are exempt and emitted as a checklist in the JSON envelope (consumed by the wai digest).\n\n## Anti-goals\n- Stay within this ticket's scope; follow-ups get their own tickets.\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md); decisions: docs/grill-decisions.org; evidence: docs/research-finding-undetected-failure-modes.md.",
+            "estimated_minutes": 90,
+            "id": "espectacular-k3c.3",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "egrp",
+              "g0",
+              "phase-3"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 90,
+              "files": [
+                "src/check/",
+                "src/report.rs",
+                "tests/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "[issue-review 2026-12-11]\nRed gate (write/observe first): `binding_check_fails_unbound_non_manual_core_scenario` via `cargo test`\nAnti-goal: Must not treat manual: true as satisfied by agents.\nNew/reshaped source files carry a Purpose/Responsibilities/Rationale header (file-headers).\nRegression suite (pass-to-pass): `cargo test` full run must stay green.",
+            "owner": "charly.vibes@proton.me",
+            "parent": "espectacular-k3c",
+            "priority": 1,
+            "status": "open",
+            "title": "ah check: non-manual core scenario without bound passing test fails (EGRP G0) (slice 1)",
+            "updated_at": "2026-12-11T16:02:44Z"
+          },
+          {
+            "acceptance_criteria": "- Tests: edit core scenario → fail; add derived scenario → pass; new signed revision → pass.",
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:33:21Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-11T14:33:21Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c.1",
+                "issue_id": "espectacular-k3c.2",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-12-11T14:33:21Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c",
+                "issue_id": "espectacular-k3c.2",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 1,
+            "description": "## Why\nImplements the freeze.\n\n## Behaviour\n- `ah check` recomputes the core hash and fails with a specific finding when it differs from the signed record; derived-section edits never trip it.\n\n## Anti-goals\n- Stay within this ticket's scope; follow-ups get their own tickets.\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md); decisions: docs/grill-decisions.org; evidence: docs/research-finding-undetected-failure-modes.md.",
+            "estimated_minutes": 120,
+            "id": "espectacular-k3c.2",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "egrp",
+              "g0",
+              "phase-3"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 120,
+              "files": [
+                "src/check/",
+                "src/contracts.rs",
+                "tests/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "[issue-review 2026-12-11]\nRed gate (write/observe first): `freeze_check_fails_when_signed_core_scenario_edited` via `cargo test`\nAnti-goal: Must not let derived-section edits or whitespace-only changes trip the freeze.\nNew/reshaped source files carry a Purpose/Responsibilities/Rationale header (file-headers).\nRegression suite (pass-to-pass): `cargo test` full run must stay green.",
+            "owner": "charly.vibes@proton.me",
+            "parent": "espectacular-k3c",
+            "priority": 1,
+            "status": "open",
+            "title": "ah check: core-scenario hash + signed-record verification (EGRP G0) (slice 1)",
+            "updated_at": "2026-12-11T16:02:43Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:33:20Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "The human signs an OpenSpec change; its core scenarios are hashed and frozen. Agents may only add derived scenarios. `ah check` enforces the freeze and that every non-manual core scenario has a bound passing test.\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md); decisions: docs/grill-decisions.org; evidence: docs/research-finding-undetected-failure-modes.md.",
+            "id": "espectacular-k3c",
+            "issue_type": "epic",
+            "labels": [
+              "egrp"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 5,
+              "lane": "design"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "open",
+            "title": "epic: EGRP frozen acceptance specs — core-scenario hash, derived section, manual scenarios (EGRP G0 / Q2)",
+            "updated_at": "2026-12-11T14:46:51Z"
+          },
           {
             "assignee": "charly vibes",
             "comment_count": 0,
@@ -641,18 +963,63 @@
             "status": "open",
             "title": "docs: apply README front-door standard v0.4 (§5.1)",
             "updated_at": "2026-11-30T21:20:52Z"
+          },
+          {
+            "acceptance_criteria": "- Openspec change with scenarios for freeze, derived additions, manual marker, re-sign; rule-of-5 reviewed.",
+            "comment_count": 0,
+            "created_at": "2026-12-11T14:33:21Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-11T14:33:21Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "espectacular-k3c",
+                "issue_id": "espectacular-k3c.1",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 2,
+            "description": "## Why\nWeakening the spec is the cheapest way to \"pass\"; the freeze must make it the one move an agent cannot make alone.\n\n## Behaviour\n- Decide where the signature + hash live (contract TOML vs sidecar), hash canonicalisation, derived-section syntax, `manual: true` marker, revision/re-sign flow, interaction with openspec archive.\n\n## Anti-goals\n- Stay within this ticket's scope; follow-ups get their own tickets.\n\nProtocol: EGRP v0.3 (~/para/projects/autonomy-protocol/docs/egrp-v0.3.md); decisions: docs/grill-decisions.org; evidence: docs/research-finding-undetected-failure-modes.md.",
+            "estimated_minutes": 120,
+            "id": "espectacular-k3c.1",
+            "issue_type": "task",
+            "labels": [
+              "complexity:m",
+              "design",
+              "egrp",
+              "g0",
+              "phase-3"
+            ],
+            "metadata": {
+              "base_commit": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
+              "estimate_minutes": 120,
+              "files": [
+                "openspec/changes/",
+                "docs/"
+              ],
+              "lane": "design"
+            },
+            "notes": "[issue-review 2026-12-11]\nRegression suite (pass-to-pass): `cargo test` full run must stay green.",
+            "owner": "charly.vibes@proton.me",
+            "parent": "espectacular-k3c",
+            "priority": 2,
+            "status": "open",
+            "title": "DESIGN: frozen-core spec format — signature record, core hash, derived section, `manual: true` (EGRP G0)",
+            "updated_at": "2026-12-11T16:02:43Z"
           }
         ]
       },
       {
         "name": "git",
-        "observed_at": "2026-12-01T21:55:39.486721239+00:00",
+        "observed_at": "2026-12-12T14:18:42.713669094+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 0,
+          "ahead": 3,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 244,
+          "dirty_files": 53,
           "upstream_detail": null
         }
       },
