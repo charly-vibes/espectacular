@@ -1,0 +1,26 @@
+# Declared tool environment — exact versions only.
+# Edit deliberately; `ddl sync` applies it.
+#
+# Imported from the fleet pins (charly-vibes/dulce-de-leche serves
+# fleet-pins.toml from its own .ddl/tools.toml; docs.yml republishes on
+# every main push). Supersedes versions.ddl.toml as the CI source
+# (Standardization §4 as amended by DDL-5e98.1.12) — DDL-5f0m rollout.
+#
+# `ah` is this repo's own tool (crate espectacular) at the workspace
+# version; specodelic is a repo-local gate (spk) pinned to the release
+# ci.yml gates run.
+
+[tools]
+ah = "0.13.0"
+bajan = "0.1.0"
+bd = "1.3.4"
+ddl = "0.14.3"
+dont = "0.2.2"
+kaya = "0.4.1"
+openspec = "2.1.0"
+podras = "0.3.0"
+pretender = "0.12.0"
+sad = "0.2.0"
+specodelic = "0.16.0"
+testaruda = "0.5.11"
+wai = "2026.11.17"
