@@ -1,0 +1,257 @@
+# Tool lock — written by `ddl sync`; commit it.
+schema = 1
+
+[tools.ah]
+version = "0.13.0"
+
+[tools.ah.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_darwin_amd64.tar.gz"
+
+[tools.ah.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_darwin_arm64.tar.gz"
+
+[tools.ah.targets.linux-amd64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_linux_amd64.tar.gz"
+
+[tools.ah.targets.linux-arm64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_linux_arm64.tar.gz"
+
+[tools.ah.targets.windows-amd64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_amd64.zip"
+
+[tools.ah.targets.windows-arm64]
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_arm64.zip"
+
+[tools.bajan]
+version = "0.1.0"
+
+[tools.bajan.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_darwin_amd64.tar.gz"
+
+[tools.bajan.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_darwin_arm64.tar.gz"
+
+[tools.bajan.targets.linux-amd64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_linux_amd64.tar.gz"
+
+[tools.bajan.targets.linux-arm64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_linux_arm64.tar.gz"
+
+[tools.bajan.targets.windows-amd64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_windows_amd64.zip"
+
+[tools.bajan.targets.windows-arm64]
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_windows_arm64.zip"
+
+[tools.bd]
+version = "1.3.4"
+
+[tools.bd.targets.darwin-amd64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_darwin_amd64.tar.gz"
+
+[tools.bd.targets.darwin-arm64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_darwin_arm64.tar.gz"
+
+[tools.bd.targets.linux-amd64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_linux_amd64.tar.gz"
+
+[tools.bd.targets.linux-arm64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_linux_arm64.tar.gz"
+
+[tools.bd.targets.windows-amd64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_amd64.zip"
+
+[tools.bd.targets.windows-arm64]
+source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_arm64.zip"
+
+[tools.ddl]
+version = "0.14.2"
+
+[tools.dont]
+version = "0.2.2"
+
+[tools.dont.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_darwin_amd64.tar.gz"
+
+[tools.dont.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_darwin_arm64.tar.gz"
+
+[tools.dont.targets.linux-amd64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_linux_amd64.tar.gz"
+
+[tools.dont.targets.linux-arm64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_linux_arm64.tar.gz"
+
+[tools.dont.targets.windows-amd64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_windows_amd64.zip"
+
+[tools.dont.targets.windows-arm64]
+source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_windows_arm64.zip"
+
+[tools.kaya]
+version = "0.4.1"
+
+[tools.kaya.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_darwin_amd64.tar.gz"
+
+[tools.kaya.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_darwin_arm64.tar.gz"
+
+[tools.kaya.targets.linux-amd64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_linux_amd64.tar.gz"
+
+[tools.kaya.targets.linux-arm64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_linux_arm64.tar.gz"
+
+[tools.kaya.targets.windows-amd64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_windows_amd64.zip"
+
+[tools.kaya.targets.windows-arm64]
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_windows_arm64.zip"
+
+[tools.openspec]
+version = "2.1.0"
+
+[tools.openspec.targets.darwin-amd64]
+method = "npm install"
+
+[tools.openspec.targets.darwin-arm64]
+method = "npm install"
+
+[tools.openspec.targets.linux-amd64]
+method = "npm install"
+
+[tools.openspec.targets.linux-arm64]
+method = "npm install"
+
+[tools.openspec.targets.windows-amd64]
+method = "npm install"
+
+[tools.openspec.targets.windows-arm64]
+method = "npm install"
+
+[tools.podras]
+version = "0.3.0"
+
+[tools.podras.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_darwin_amd64.tar.gz"
+
+[tools.podras.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_darwin_arm64.tar.gz"
+
+[tools.podras.targets.linux-amd64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_linux_amd64.tar.gz"
+
+[tools.podras.targets.linux-arm64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_linux_arm64.tar.gz"
+
+[tools.podras.targets.windows-amd64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_windows_amd64.zip"
+
+[tools.podras.targets.windows-arm64]
+source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_windows_arm64.zip"
+
+[tools.pretender]
+version = "0.12.0"
+
+[tools.pretender.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_darwin_amd64.tar.gz"
+
+[tools.pretender.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_darwin_arm64.tar.gz"
+
+[tools.pretender.targets.linux-amd64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_linux_amd64.tar.gz"
+
+[tools.pretender.targets.linux-arm64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_linux_arm64.tar.gz"
+
+[tools.pretender.targets.windows-amd64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_windows_amd64.zip"
+
+[tools.pretender.targets.windows-arm64]
+source = "https://github.com/charly-vibes/pretender/releases/download/v0.12.0/pretender_0.12.0_windows_arm64.zip"
+
+[tools.sad]
+version = "0.2.0"
+
+[tools.sad.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_darwin_amd64.tar.gz"
+
+[tools.sad.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_darwin_arm64.tar.gz"
+
+[tools.sad.targets.linux-amd64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_linux_amd64.tar.gz"
+
+[tools.sad.targets.linux-arm64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_linux_arm64.tar.gz"
+
+[tools.sad.targets.windows-amd64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_windows_amd64.zip"
+
+[tools.sad.targets.windows-arm64]
+source = "https://github.com/charly-vibes/sad/releases/download/v0.2.0/sad_0.2.0_windows_arm64.zip"
+
+[tools.specodelic]
+version = "0.16.0"
+
+[tools.specodelic.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_darwin_amd64.tar.gz"
+
+[tools.specodelic.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_darwin_arm64.tar.gz"
+
+[tools.specodelic.targets.linux-amd64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_linux_amd64.tar.gz"
+
+[tools.specodelic.targets.linux-arm64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_linux_arm64.tar.gz"
+
+[tools.specodelic.targets.windows-amd64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_windows_amd64.zip"
+
+[tools.specodelic.targets.windows-arm64]
+source = "https://github.com/charly-vibes/specodelic/releases/download/v0.16.0/specodelic_0.16.0_windows_arm64.zip"
+
+[tools.testaruda]
+version = "0.5.11"
+
+[tools.testaruda.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_darwin_amd64.tar.gz"
+
+[tools.testaruda.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_darwin_arm64.tar.gz"
+
+[tools.testaruda.targets.linux-amd64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_linux_amd64.tar.gz"
+
+[tools.testaruda.targets.linux-arm64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_linux_arm64.tar.gz"
+
+[tools.testaruda.targets.windows-amd64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_windows_amd64.zip"
+
+[tools.testaruda.targets.windows-arm64]
+source = "https://github.com/charly-vibes/testaruda/releases/download/v0.5.11/testaruda_0.5.11_windows_arm64.zip"
+
+[tools.wai]
+version = "2026.11.17"
+
+[tools.wai.targets.darwin-amd64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_darwin_amd64.tar.gz"
+
+[tools.wai.targets.darwin-arm64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_darwin_arm64.tar.gz"
+
+[tools.wai.targets.linux-amd64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_linux_amd64.tar.gz"
+
+[tools.wai.targets.linux-arm64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_linux_arm64.tar.gz"
+
+[tools.wai.targets.windows-amd64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_windows_amd64.zip"
+
+[tools.wai.targets.windows-arm64]
+source = "https://github.com/charly-vibes/wai/releases/download/v2026.11.17/wai_2026.11.17_windows_arm64.zip"

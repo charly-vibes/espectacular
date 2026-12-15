@@ -36,22 +36,40 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v4
 
-      # Run the exact same command as local development
-      - name: Install specodelic (corpus gate in `just ci`, pinned crates.io release 0.7.0)
-        run: cargo install specodelic --locked --version 0.7.0
-
-      - name: Install ecosystem tools (§4 dogfood matrix, pinned)
-        run: |
-          cargo install --locked pretender@0.7.0 wai-cli@2026.9.28 dulce-de-leche@0.7.0 testaruda@0.5.9
-          npm install -g @fission-ai/openspec@2.1.0
-      - name: Install bd (beads, pinned §4)
+      # §4 (as amended by DDL-5e98.1.12): the committed .ddl/tools.lock is
+      # the install source. Bootstrap ddl from its pinned release
+      # (checksums.txt-verified), verify the environment applies without
+      # drift, provision every declared tool through `ddl install`
+      # (checksum-verified release channel into the shared store), then let
+      # the shims dir lead PATH for the job. ddl itself is the bootstrap
+      # binary — the lock's ddl row is satisfied by the running resolver.
+      # DDL_ALLOW_UNVERIFIED_RELEASE authorizes the legacy rows whose
+      # releases predate checksummed releases — the documented DDL-yts
+      # escape until those tools cut verified releases.
+      - name: Bootstrap ddl (pinned release, checksum-verified)
         run: |
           tmp=$(mktemp -d)
-          curl -fsSL https://github.com/gastownhall/beads/releases/download/v1.3.0/beads_1.3.0_linux_amd64.tar.gz -o "$tmp/bd.tgz"
-          # extract only the binary — the tarball also ships README/LICENSE/CHANGELOG
-          # which must not clobber the repo checkout
-          tar -xzf "$tmp/bd.tgz" -C "$tmp" bd
-          sudo mv "$tmp/bd" /usr/local/bin/bd
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Verify locked environment (§4, from .ddl/tools.lock)
+        run: ddl sync --locked
+
+      - name: Provision the declared environment (store + shims)
+        env:
+          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
+        run: |
+          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+            ddl install "$t"
+          done
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
+
       # §4 dogfood: installed tools must run, not just install
       - name: Smoke dogfooded tools
         env:
@@ -92,9 +110,29 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      # contract-stale unit tests shell out to spk parse --json (espectacular-pli)
-      - name: Install specodelic (pinned crates.io release 0.7.0)
-        run: cargo install specodelic --locked --version 0.7.0
+      # contract-stale unit tests shell out to spk parse --json (espectacular-pli);
+      # spk comes from the declared lock via the shims PATH (DDL-5f0m).
+      - name: Bootstrap ddl (pinned release, checksum-verified)
+        run: |
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Verify locked environment (§4, from .ddl/tools.lock)
+        run: ddl sync --locked
+
+      - name: Provision the declared environment (store + shims)
+        env:
+          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
+        run: |
+          ddl install specodelic
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
       - name: Install cargo-tarpaulin
         uses: taiki-e/install-action@cargo-tarpaulin
@@ -124,8 +162,27 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v4
 
-      - name: Install specodelic (pinned crates.io release 0.7.0 — Rev 8 semantics, rev-18 real ids)
-        run: cargo install specodelic --locked --version 0.7.0
+      - name: Bootstrap ddl (pinned release, checksum-verified)
+        run: |
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Verify locked environment (§4, from .ddl/tools.lock)
+        run: ddl sync --locked
+
+      - name: Provision the declared environment (store + shims)
+        env:
+          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
+        run: |
+          ddl install specodelic
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
       - name: Spec corpus mandate (spk lint + frontmatter over all non-archived spec.md)
         run: just spec-lint
