@@ -17,7 +17,11 @@ use std::fs;
 const DUAL_SPEC: &str = include_str!("../openspec/specs/spec-authoring/spec.md");
 
 fn sync_check_repo() -> tempfile::TempDir {
-    let dir = tempfile::tempdir().unwrap();
+    // Under the DDL-5f0m shims, `spk` resolves through the nearest repo
+    // lock; a bare /tmp tempdir falls to the global default environment,
+    // which does not carry the repo-local specodelic pin. Nest the fixture
+    // under the checkout (target tmpdir) so the shim sees the repo lock.
+    let dir = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
     let root = dir.path();
     fs::create_dir_all(root.join("openspec/specs/spec-authoring")).unwrap();
     fs::create_dir_all(root.join(".espectacular")).unwrap();
