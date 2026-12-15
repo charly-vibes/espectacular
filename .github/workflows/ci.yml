@@ -52,13 +52,14 @@ jobs:
           cd "$tmp"
           # sha256sum -c checks the checksums.txt entry against the file
           # NAME, so download under the published names.
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/ddl_0.14.3_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/checksums.txt
           grep 'linux_amd64' checksums.txt | sha256sum -c -
-          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
-          sudo mv ddl /usr/local/bin/ddl
+          tar -xzf ddl_0.14.3_linux_amd64.tar.gz
           # rust-cache can restore a stale ~/.cargo/bin/ddl (pre-sync cargo
-          # install of dulce-de-leche); /usr/local/bin must win PATH.
+          # install of dulce-de-leche); it must not shadow /usr/local/bin.
+          rm -f "$HOME/.cargo/bin/ddl"
+          sudo mv ddl /usr/local/bin/ddl
           echo "/usr/local/bin" >> "$GITHUB_PATH"
 
       - name: Verify locked environment (§4, from .ddl/tools.lock)
@@ -68,18 +69,9 @@ jobs:
         env:
           DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
-          for t in ah bajan bd dont kaya podras pretender sad specodelic testaruda wai; do
+          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
-          # ddl 0.14.2 binds npm-channel store entries as a bare copy of
-          # npm's .bin launcher, whose relative ESM imports then fail
-          # (ERR_MODULE_NOT_FOUND on openspec's dist/cli/index.js) — fixed
-          # only on dulce's unreleased fix/npm-bind-wrapper-context branch.
-          # Until a ddl release carries that fix, openspec comes from npm at
-          # the locked version, and the broken shim (sync materializes shims
-          # for every declared tool) is dropped so npm's binary wins PATH.
-          npm install -g @fission-ai/openspec@2.1.0
-          rm -f "$HOME/.ddl/shims/openspec"
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
       # §4 dogfood: installed tools must run, not just install
@@ -130,13 +122,14 @@ jobs:
           cd "$tmp"
           # sha256sum -c checks the checksums.txt entry against the file
           # NAME, so download under the published names.
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/ddl_0.14.3_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/checksums.txt
           grep 'linux_amd64' checksums.txt | sha256sum -c -
-          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
-          sudo mv ddl /usr/local/bin/ddl
+          tar -xzf ddl_0.14.3_linux_amd64.tar.gz
           # rust-cache can restore a stale ~/.cargo/bin/ddl (pre-sync cargo
-          # install of dulce-de-leche); /usr/local/bin must win PATH.
+          # install of dulce-de-leche); it must not shadow /usr/local/bin.
+          rm -f "$HOME/.cargo/bin/ddl"
+          sudo mv ddl /usr/local/bin/ddl
           echo "/usr/local/bin" >> "$GITHUB_PATH"
 
       - name: Verify locked environment (§4, from .ddl/tools.lock)
@@ -183,13 +176,14 @@ jobs:
           cd "$tmp"
           # sha256sum -c checks the checksums.txt entry against the file
           # NAME, so download under the published names.
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
-          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/ddl_0.14.3_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.3/checksums.txt
           grep 'linux_amd64' checksums.txt | sha256sum -c -
-          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
-          sudo mv ddl /usr/local/bin/ddl
+          tar -xzf ddl_0.14.3_linux_amd64.tar.gz
           # rust-cache can restore a stale ~/.cargo/bin/ddl (pre-sync cargo
-          # install of dulce-de-leche); /usr/local/bin must win PATH.
+          # install of dulce-de-leche); it must not shadow /usr/local/bin.
+          rm -f "$HOME/.cargo/bin/ddl"
+          sudo mv ddl /usr/local/bin/ddl
           echo "/usr/local/bin" >> "$GITHUB_PATH"
 
       - name: Verify locked environment (§4, from .ddl/tools.lock)
