@@ -23,25 +23,25 @@ source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0
 source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_arm64.zip"
 
 [tools.bajan]
-version = "0.1.0"
+version = "0.4.2"
 
 [tools.bajan.targets.darwin-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_darwin_amd64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_darwin_amd64.tar.gz"
 
 [tools.bajan.targets.darwin-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_darwin_arm64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_darwin_arm64.tar.gz"
 
 [tools.bajan.targets.linux-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_linux_amd64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_linux_amd64.tar.gz"
 
 [tools.bajan.targets.linux-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_linux_arm64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_linux_arm64.tar.gz"
 
 [tools.bajan.targets.windows-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_windows_amd64.zip"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_windows_amd64.zip"
 
 [tools.bajan.targets.windows-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.1.0/bajan_0.1.0_windows_arm64.zip"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_windows_arm64.zip"
 
 [tools.bd]
 version = "1.3.4"
@@ -65,7 +65,7 @@ source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.
 source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_arm64.zip"
 
 [tools.ddl]
-version = "0.14.3"
+version = "0.15.1"
 
 [tools.dont]
 version = "0.2.2"
@@ -89,25 +89,25 @@ source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2
 source = "https://github.com/charly-vibes/dont/releases/download/v0.2.2/dont_0.2.2_windows_arm64.zip"
 
 [tools.kaya]
-version = "0.4.1"
+version = "0.4.2"
 
 [tools.kaya.targets.darwin-amd64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_darwin_amd64.tar.gz"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_darwin_amd64.tar.gz"
 
 [tools.kaya.targets.darwin-arm64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_darwin_arm64.tar.gz"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_darwin_arm64.tar.gz"
 
 [tools.kaya.targets.linux-amd64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_linux_amd64.tar.gz"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_linux_amd64.tar.gz"
 
 [tools.kaya.targets.linux-arm64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_linux_arm64.tar.gz"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_linux_arm64.tar.gz"
 
 [tools.kaya.targets.windows-amd64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_windows_amd64.zip"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_windows_amd64.zip"
 
 [tools.kaya.targets.windows-arm64]
-source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_windows_arm64.zip"
+source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_windows_arm64.zip"
 
 [tools.openspec]
 version = "2.1.0"
@@ -131,25 +131,25 @@ method = "npm install"
 method = "npm install"
 
 [tools.podras]
-version = "0.3.0"
+version = "0.5.1"
 
 [tools.podras.targets.darwin-amd64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_darwin_amd64.tar.gz"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_darwin_amd64.tar.gz"
 
 [tools.podras.targets.darwin-arm64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_darwin_arm64.tar.gz"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_darwin_arm64.tar.gz"
 
 [tools.podras.targets.linux-amd64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_linux_amd64.tar.gz"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_linux_amd64.tar.gz"
 
 [tools.podras.targets.linux-arm64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_linux_arm64.tar.gz"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_linux_arm64.tar.gz"
 
 [tools.podras.targets.windows-amd64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_windows_amd64.zip"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_windows_amd64.zip"
 
 [tools.podras.targets.windows-arm64]
-source = "https://github.com/charly-vibes/podras/releases/download/v0.3.0/podras_0.3.0_windows_arm64.zip"
+source = "https://github.com/charly-vibes/podras/releases/download/v0.5.1/podras_0.5.1_windows_arm64.zip"
 
 [tools.pretender]
 version = "0.12.0"
