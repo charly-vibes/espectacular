@@ -23,25 +23,25 @@ source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0
 source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_arm64.zip"
 
 [tools.bajan]
-version = "0.4.1"
+version = "0.4.2"
 
 [tools.bajan.targets.darwin-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_darwin_amd64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_darwin_amd64.tar.gz"
 
 [tools.bajan.targets.darwin-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_darwin_arm64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_darwin_arm64.tar.gz"
 
 [tools.bajan.targets.linux-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_linux_amd64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_linux_amd64.tar.gz"
 
 [tools.bajan.targets.linux-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_linux_arm64.tar.gz"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_linux_arm64.tar.gz"
 
 [tools.bajan.targets.windows-amd64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_windows_amd64.zip"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_windows_amd64.zip"
 
 [tools.bajan.targets.windows-arm64]
-source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.1/bajan_0.4.1_windows_arm64.zip"
+source = "https://github.com/charly-vibes/bajan/releases/download/v0.4.2/bajan_0.4.2_windows_arm64.zip"
 
 [tools.bd]
 version = "1.3.4"
@@ -65,7 +65,7 @@ source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.
 source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_arm64.zip"
 
 [tools.ddl]
-version = "0.15.0"
+version = "0.15.1"
 
 [tools.dont]
 version = "0.2.2"

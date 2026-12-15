@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "espectacular",
+  "project_id": "2862958b-e9d1-43f5-a1be-add8b23b8048"
+}
