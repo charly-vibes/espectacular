@@ -1,0 +1,10 @@
+# dulce-de-leche — machine-local data under .ddl/ (do not commit)
+**/*.db
+**/store/
+**/embeddeddolt/
+install-log.json
+doctor-cache.json
+compatibility-cache.json
+manifest.json.lock
+e2e/
+gates/

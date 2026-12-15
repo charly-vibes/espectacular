@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-15",
-    "generated_at": "2026-12-15T18:46:39.929929550Z",
+    "generated_at": "2026-12-15T18:47:03.633179434Z",
     "sources": [
       {
         "name": "beads",
-        "status": "present",
-        "observed_at": "2026-12-14T15:46:12Z",
-        "staleness": "fresh",
-        "detail": null
+        "status": "missing",
+        "observed_at": null,
+        "staleness": "unknown",
+        "detail": ".beads/issues.jsonl does not exist"
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-15T15:42:11Z",
+        "observed_at": "2026-12-15T18:46:53Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -50,293 +50,18 @@
     },
     "purpose_lite": null,
     "focus": [],
-    "in_flight": [
-      {
-        "id": "espectacular-6wf",
-        "title": "Implement Hegel property tests",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-z1r"
-        ],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1",
-        "title": "Adopt kaya: research record as the single source of truth",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.1",
-        "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.5",
-        "title": "kaya record gates: hooks, CI parity, record-lag",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.1"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.6",
-        "title": "kaya publication: generated dossier in docs + link check",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.5"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.7",
-        "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.6"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-dxy",
-        "title": "P1: Upgrade value proposition to falsifiable VP in README, AGENTS.md, openspec",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 18,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-hf6",
-        "title": "docs: apply README front-door standard v0.4 (§5.1)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-dxy"
-        ],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c",
-        "title": "epic: EGRP frozen acceptance specs — core-scenario hash, derived section, manual scenarios (EGRP G0 / Q2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c.2",
-        "title": "ah check: core-scenario hash + signed-record verification (EGRP G0) (slice 1)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-k3c.1"
-        ],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c.3",
-        "title": "ah check: non-manual core scenario without bound passing test fails (EGRP G0) (slice 1)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-k3c.1"
-        ],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c.4",
-        "title": "ah check: derived-section exclusion + re-sign revision flow (EGRP G0) (slice 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-k3c.2"
-        ],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c.5",
-        "title": "ah check: emit `manual: true` scenarios as a checklist in the JSON envelope for the wai digest (slice 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-k3c.3"
-        ],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-z1r",
-        "title": "Research: Hegel property-based testing plan (antithesis-research)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-1hi",
-        "title": "native .ddl/espectacular/ state lookup (ddl DDL-5e98.3.8)",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 1,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
-    "blocked": [
-      {
-        "id": "espectacular-6wf",
-        "title": "Implement Hegel property tests",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-z1r"
-        ],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.5",
-        "title": "kaya record gates: hooks, CI parity, record-lag",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.1"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.6",
-        "title": "kaya publication: generated dossier in docs + link check",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.5"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.7",
-        "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-au1.6"
-        ],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-hf6",
-        "title": "docs: apply README front-door standard v0.4 (§5.1)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "espectacular-dxy"
-        ],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
-    "next": [
-      {
-        "id": "espectacular-au1",
-        "title": "Adopt kaya: research record as the single source of truth",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-au1.1",
-        "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 20,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-k3c",
-        "title": "epic: EGRP frozen acceptance specs — core-scenario hash, derived section, manual scenarios (EGRP G0 / Q2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 4,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-z1r",
-        "title": "Research: Hegel property-based testing plan (antithesis-research)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 29,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "espectacular-1hi",
-        "title": "native .ddl/espectacular/ state lookup (ddl DDL-5e98.3.8)",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 1,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
+    "in_flight": [],
+    "blocked": [],
+    "next": [],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "5b1fbd8c6707ed1d1ee2f0900099d28bb024e6ac",
+        "committed_at": "2026-12-15T18:46:53Z",
+        "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
+        "outcome": null
+      },
       {
         "sha": "e53086747ea1c922de2c78e31afd043290c60ba5",
         "committed_at": "2026-12-15T15:42:11Z",
@@ -360,38 +85,30 @@
         "committed_at": "2026-12-15T14:44:33Z",
         "subject": "fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)",
         "outcome": null
-      },
-      {
-        "sha": "90b129a1fe20740b54c6cabf22e6710dc28ca6b7",
-        "committed_at": "2026-12-15T14:40:39Z",
-        "subject": "fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one",
-        "outcome": null
       }
     ],
     "health": {
-      "status": "amber",
-      "basis": "signals",
-      "signals": [
-        {
-          "kind": "orphan_commits",
-          "reason": "15 commits in the 14-day window link no tracker id or open work-item path: 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 410c150ce923223ec12f3f9a1dc4b06160f270af (chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 69360088622551dc9c6676836e69afec86d11094 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); 90b129a1fe20740b54c6cabf22e6710dc28ca6b7 (fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c4d87229c058fb4b9e025f21c8967677a6504689 (test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c81a659d93137e5bf205ab8e8937924a57135ea7 (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); e53086747ea1c922de2c78e31afd043290c60ba5 (Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout); f791a839c7c5196461f293d0887c1ab094377f7b (fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
-        }
-      ],
+      "status": "unknown",
+      "basis": "none",
+      "signals": [],
       "owner": null,
-      "reason": "orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 410c150ce923223ec12f3f9a1dc4b06160f270af (chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 69360088622551dc9c6676836e69afec86d11094 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); 90b129a1fe20740b54c6cabf22e6710dc28ca6b7 (fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c4d87229c058fb4b9e025f21c8967677a6504689 (test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c81a659d93137e5bf205ab8e8937924a57135ea7 (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); e53086747ea1c922de2c78e31afd043290c60ba5 (Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout); f791a839c7c5196461f293d0887c1ab094377f7b (fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
+      "reason": null
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "blocked": 4,
-        "in_flight": 1,
-        "next": 1,
         "recent": 195
       }
     },
-    "head_sha": "e53086747ea1c922de2c78e31afd043290c60ba5",
-    "source_hash": "907c204c12197bf8335029ee5911ebd17e791f0de9e66b6259556467caad760a",
-    "warnings": []
+    "head_sha": "5b1fbd8c6707ed1d1ee2f0900099d28bb024e6ac",
+    "source_hash": "288f29b1cecc4fa6d5a08023545269e7dd2d6473b58f2127f688e7c198af4a12",
+    "warnings": [
+      {
+        "source": "beads",
+        "code": "beads_missing",
+        "detail": "missing .beads/issues.jsonl"
+      }
+    ]
   },
   "warnings": [],
   "hints": [],
