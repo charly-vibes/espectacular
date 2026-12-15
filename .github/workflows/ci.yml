@@ -68,9 +68,18 @@ jobs:
         env:
           DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
-          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+          for t in ah bajan bd dont kaya podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
+          # ddl 0.14.2 binds npm-channel store entries as a bare copy of
+          # npm's .bin launcher, whose relative ESM imports then fail
+          # (ERR_MODULE_NOT_FOUND on openspec's dist/cli/index.js) — fixed
+          # only on dulce's unreleased fix/npm-bind-wrapper-context branch.
+          # Until a ddl release carries that fix, openspec comes from npm at
+          # the locked version, and the broken shim (sync materializes shims
+          # for every declared tool) is dropped so npm's binary wins PATH.
+          npm install -g @fission-ai/openspec@2.1.0
+          rm -f "$HOME/.ddl/shims/openspec"
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
       # §4 dogfood: installed tools must run, not just install
