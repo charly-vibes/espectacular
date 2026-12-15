@@ -1,31 +1,31 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.4.0",
+  "cli_version": "0.5.0",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-12",
-    "generated_at": "2026-12-12T14:18:41.829162201Z",
+    "as_of": "2026-12-15",
+    "generated_at": "2026-12-15T18:46:39.929929550Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:03:12Z",
+        "observed_at": "2026-12-14T15:46:12Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:04:19Z",
+        "observed_at": "2026-12-15T15:42:11Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-12-01T00:02:58.212776336Z",
+        "observed_at": "2026-12-01T00:07:43Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -33,7 +33,7 @@
         "name": "whisper",
         "status": "present",
         "observed_at": "2026-11-30T22:01:43Z",
-        "staleness": "fresh",
+        "staleness": "stale",
         "detail": null
       },
       {
@@ -59,7 +59,7 @@
         "blocked_by": [
           "espectacular-z1r"
         ],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -69,7 +69,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -79,7 +79,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -91,7 +91,7 @@
         "blocked_by": [
           "espectacular-au1.1"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -103,7 +103,7 @@
         "blocked_by": [
           "espectacular-au1.5"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -115,7 +115,7 @@
         "blocked_by": [
           "espectacular-au1.6"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -125,7 +125,7 @@
         "status": "in_progress",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 15,
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       },
@@ -137,7 +137,7 @@
         "blocked_by": [
           "espectacular-dxy"
         ],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -147,7 +147,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -159,7 +159,7 @@
         "blocked_by": [
           "espectacular-k3c.1"
         ],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -171,7 +171,7 @@
         "blocked_by": [
           "espectacular-k3c.1"
         ],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -183,7 +183,7 @@
         "blocked_by": [
           "espectacular-k3c.2"
         ],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -195,7 +195,7 @@
         "blocked_by": [
           "espectacular-k3c.3"
         ],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -205,13 +205,13 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "espectacular-k3c.1",
-        "title": "DESIGN: frozen-core spec format — signature record, core hash, derived section, `manual: true` (EGRP G0)",
+        "id": "espectacular-1hi",
+        "title": "native .ddl/espectacular/ state lookup (ddl DDL-5e98.3.8)",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
@@ -229,7 +229,7 @@
         "blocked_by": [
           "espectacular-z1r"
         ],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -241,7 +241,7 @@
         "blocked_by": [
           "espectacular-au1.1"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -253,7 +253,7 @@
         "blocked_by": [
           "espectacular-au1.5"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -265,7 +265,7 @@
         "blocked_by": [
           "espectacular-au1.6"
         ],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -277,7 +277,7 @@
         "blocked_by": [
           "espectacular-dxy"
         ],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       }
@@ -289,7 +289,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -299,7 +299,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 20,
         "reason": null,
         "confirmed_at": null
       },
@@ -309,7 +309,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 1,
+        "age_days": 4,
         "reason": null,
         "confirmed_at": null
       },
@@ -319,13 +319,13 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 26,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "espectacular-k3c.1",
-        "title": "DESIGN: frozen-core spec format — signature record, core hash, derived section, `manual: true` (EGRP G0)",
+        "id": "espectacular-1hi",
+        "title": "native .ddl/espectacular/ state lookup (ddl DDL-5e98.3.8)",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
@@ -338,33 +338,33 @@
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "1aa7c14bf28843b55ce1c0c15d0db6357e08ec57",
-        "committed_at": "2026-12-11T16:04:19Z",
-        "subject": "beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket",
+        "sha": "e53086747ea1c922de2c78e31afd043290c60ba5",
+        "committed_at": "2026-12-15T15:42:11Z",
+        "subject": "Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout",
         "outcome": null
       },
       {
-        "sha": "86177f5ece965269f9ce0359aa5735503bd8339f",
-        "committed_at": "2026-12-11T14:47:41Z",
-        "subject": "beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)",
+        "sha": "c4d87229c058fb4b9e025f21c8967677a6504689",
+        "committed_at": "2026-12-15T15:27:14Z",
+        "subject": "test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock",
         "outcome": null
       },
       {
-        "sha": "fd86ed110104f6b5ed5ff423edad50967e42b0a4",
-        "committed_at": "2026-12-11T14:34:07Z",
-        "subject": "beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered)",
+        "sha": "410c150ce923223ec12f3f9a1dc4b06160f270af",
+        "committed_at": "2026-12-15T15:22:37Z",
+        "subject": "chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)",
         "outcome": null
       },
       {
-        "sha": "c7dbe2f41a639be7e639dcd13f3cabe2d69e8822",
-        "committed_at": "2026-12-03T21:41:33Z",
-        "subject": "deps: genesis-vibes 0.17 — CreateIssueOptions.host field",
+        "sha": "f791a839c7c5196461f293d0887c1ab094377f7b",
+        "committed_at": "2026-12-15T14:44:33Z",
+        "subject": "fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)",
         "outcome": null
       },
       {
-        "sha": "b1e290cf2ca2bb64180e410fe1dfc5e801bdb037",
-        "committed_at": "2026-12-03T19:26:59Z",
-        "subject": "refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)",
+        "sha": "90b129a1fe20740b54c6cabf22e6710dc28ca6b7",
+        "committed_at": "2026-12-15T14:40:39Z",
+        "subject": "fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one",
         "outcome": null
       }
     ],
@@ -374,21 +374,23 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "25 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
+          "reason": "15 commits in the 14-day window link no tracker id or open work-item path: 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 410c150ce923223ec12f3f9a1dc4b06160f270af (chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 69360088622551dc9c6676836e69afec86d11094 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); 90b129a1fe20740b54c6cabf22e6710dc28ca6b7 (fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c4d87229c058fb4b9e025f21c8967677a6504689 (test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c81a659d93137e5bf205ab8e8937924a57135ea7 (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); e53086747ea1c922de2c78e31afd043290c60ba5 (Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout); f791a839c7c5196461f293d0887c1ab094377f7b (fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 25 commits in the 14-day window link no tracker id or open work-item path: 0829497dedaeed4591177d3abab6ada1f61526ce (feat(spec-authoring): scope openspec --strict to deployed specs; eo0 5.2 green (HITL-approved)); 0865b56061dd0fcb1a5ade99d30cae934d346abf (feat(batching): generalize eligibility to batchable(entry, composition) across all join styles (eo0 cycle 2)); 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 2eb043e527d105a77d9b6e6769e86c4ecaf9854a (feat(check): per-runner-type batched grouping — configured non-vitest runners batch e2e (eo0 cycle 4)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 4b1a9b72178e0e01064c3dc8751f076e49365602 (feat(config): [batch.<name>] composition parsing — selection/join/reporter per runner (eo0 cycle 1)); 634ebf0e4ba20c04775f6ee2948ba6cf54cf31f7 (fix(batching): literal-token equality rematch + config validation (eo0 ro5u cycle-3)); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 6970e9bff385344017ed89bb8053e493731a1fb6 (feat(batching): composition-driven batch planning — three join styles + escaped literal rematch (eo0 cycle 3)); 6f5488f05303bb0bc4293dfbd98cfd2e4f8c5394 (fix(release): pin wild-vibes extractor to 0.2.0 — 0.2.1 does not exist on crates.io (v0.12.5 publish job)); 77d532aa2b7705f1ab913ea030d329928663ec96 (chore(wai): session handoff — eo0 cycle 1 shipped, resume at tasks.md 2.1 (tdd-ro5 run complete)); 79e98654bad2bbc61365b0509b28d18cbe515588 (merge eo0: generalize runner-batched execution beyond vitest); 7f7ac2d11134e8b3ea9e4b84e0d2c60721244c38 (chore(beads): issue-review remediation — eo0 lane/estimate/files/plan-pointer, hf6 blocked-by dxy, z1r/6wf/hf6 estimates + base anchors, au1.7 README co-mod note); 814f323697181d684db0853ccc355973bc406274 (chore(openspec): plan generalize-runner-batched-execution — proposal, gate delta, design, tasks, staged contracts (eo0, approved)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); a2dccfb8f9269a939d79273c4e1cfa10f8c39a72 (chore(openspec): tick eo0 tasks 5.1/6.1/6.2 — contracts in sync, docs + smoke verified (eo0 cycles 5-6)); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c85cb527e5a44c84978dc3c9e958fc78b2e468a3 (test(config): pin unknown-join failure to the serde variant error (eo0 ro5u LOW-1)); cc46f9303df8fe006ceabefffa9fe9082f096ced (chore(beads): eo0 progress note — cycles 2-4+6 shipped, 5.2 blocked on dual-format/strict-validation contract contradiction); e2d10f1419c760baa1acaff8d0e5b8f402876f63 (chore(release): v0.12.5 — genesis 0.15 pin, wild contract bundle on releases); f42e3b483997b98bb07b55efdd10dbf6458646da (chore(beads): eo0 progress note — cycle 1 shipped, resume at tasks.md 2.1); f4be286b68a201a6471bcc831b0437b31fdb2096 (chore(beads): eo0 note — 5.2 green, tasks.md 18/18); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
+      "reason": "orphan_commits: 15 commits in the 14-day window link no tracker id or open work-item path: 1aa7c14bf28843b55ce1c0c15d0db6357e08ec57 (beads: EGRP tickets — files metadata as JSON lists, issue-review source prompt, release+reinstall ticket); 410c150ce923223ec12f3f9a1dc4b06160f270af (chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)); 4aa807f962319d5e53044934a9fe769b1b9c162e (chore: release v0.13.0 — config-driven batching beyond vitest); 678dc8f185e929092d97c36e2e6aa20daf3fbb29 (adoption: ddl 0.12.0 init --gates — armed pre-commit gates, canonical beads-semantics block, ticket-schema validation, status record + brief renders (DDL-44k)); 69360088622551dc9c6676836e69afec86d11094 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); 86134dcec76df157d2a83b0f849280ab41698f30 (chore(archive): generalize-runner-batched-execution — specs merged, dual halves re-derived, contracts deployed); 86177f5ece965269f9ce0359aa5735503bd8339f (beads: apply issue-review fixes to EGRP tickets (splits ≤120m, deps, red gates, files, base_commit, x-repo blocks)); 90b129a1fe20740b54c6cabf22e6710dc28ca6b7 (fix: make the bootstrapped ddl win PATH over rust-cache's stale cargo-installed one); b1e290cf2ca2bb64180e410fe1dfc5e801bdb037 (refactor(check): CheckSelection param struct; changed_files_from_range onto genesis::git::changed_files_between (tpf 3.2)); c4d87229c058fb4b9e025f21c8967677a6504689 (test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock); c7dbe2f41a639be7e639dcd13f3cabe2d69e8822 (deps: genesis-vibes 0.17 — CreateIssueOptions.host field); c81a659d93137e5bf205ab8e8937924a57135ea7 (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); e53086747ea1c922de2c78e31afd043290c60ba5 (Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout); f791a839c7c5196461f293d0887c1ab094377f7b (fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)); fd86ed110104f6b5ed5ff423edad50967e42b0a4 (beads: file EGRP v0.3 implementation tickets (epic + children, phase-ordered))"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
         "blocked": 4,
+        "in_flight": 1,
+        "next": 1,
         "recent": 195
       }
     },
-    "head_sha": "1aa7c14bf28843b55ce1c0c15d0db6357e08ec57",
-    "source_hash": "2e1e72ac216b3aa03bfaddb091dec49272d3a84b5ceed3ea80970f1e6d6c4523",
+    "head_sha": "e53086747ea1c922de2c78e31afd043290c60ba5",
+    "source_hash": "907c204c12197bf8335029ee5911ebd17e791f0de9e66b6259556467caad760a",
     "warnings": []
   },
   "warnings": [],

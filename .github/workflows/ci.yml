@@ -43,9 +43,6 @@ jobs:
       # (checksum-verified release channel into the shared store), then let
       # the shims dir lead PATH for the job. ddl itself is the bootstrap
       # binary — the lock's ddl row is satisfied by the running resolver.
-      # DDL_ALLOW_UNVERIFIED_RELEASE authorizes the legacy rows whose
-      # releases predate checksummed releases — the documented DDL-yts
-      # escape until those tools cut verified releases.
       - name: Bootstrap ddl (pinned release, checksum-verified)
         run: |
           tmp=$(mktemp -d)
@@ -66,8 +63,6 @@ jobs:
         run: ddl sync --locked
 
       - name: Provision the declared environment (store + shims)
-        env:
-          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
           for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
@@ -136,8 +131,6 @@ jobs:
         run: ddl sync --locked
 
       - name: Provision the declared environment (store + shims)
-        env:
-          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
           ddl install specodelic
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
@@ -190,8 +183,6 @@ jobs:
         run: ddl sync --locked
 
       - name: Provision the declared environment (store + shims)
-        env:
-          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
           ddl install specodelic
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
