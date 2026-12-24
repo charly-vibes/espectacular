@@ -23,10 +23,10 @@ pre-commit:
         # The scan must see the POST-export index (DDL-c0a9.12): lefthook gives no
         # ordering guarantee under `parallel: true` (`priority` only orders when
         # `parallel: false` or `piped: true`), so the gate re-exports itself.
-        if git ls-files --error-unmatch -- .beads/issues.jsonl >/dev/null 2>&1; then
+        if git ls-files --error-unmatch -- .ddl/beads/issues.jsonl >/dev/null 2>&1; then
           if command -v bd >/dev/null 2>&1; then
-            if bd export -o .beads/issues.jsonl 2>/dev/null; then
-              git add -f .beads/issues.jsonl 2>/dev/null || echo "close-evidence: could not stage the refreshed export — gating the index as-is" >&2
+            if BEADS_DIR="$PWD/.ddl/beads" bd export -o .ddl/beads/issues.jsonl 2>/dev/null; then
+              git add -f .ddl/beads/issues.jsonl 2>/dev/null || echo "close-evidence: could not stage the refreshed export — gating the index as-is" >&2
             else
               echo "close-evidence: bd export failed — gating the staged export as-is" >&2
             fi
@@ -116,6 +116,13 @@ pre-commit:
           exit 1
         fi
         echo "brief-drift: $md and $json match a fresh render at $as_of"
+    ddl-gate-stamp:
+      run: |
+        set -eu
+        d="$(git rev-parse --absolute-git-dir)/ddl"
+        mkdir -p "$d"
+        head="$(git rev-parse --verify HEAD 2>/dev/null || echo none)"
+        printf '%s %s\n' "$(date -u +%s)" "$head" > "$d/gate-run"
     # ddl:managed:end (pre-commit)
     # <!-- SPK:START -->
     specodelic-gates:
@@ -142,6 +149,8 @@ pre-push:
     # ddl:managed:start (pre-push)
     ddl-ah-check:
       run: ah check
+    ddl-standard:
+      run: ddl gates standard
     # ddl:managed:end (pre-push)
     lint:
       run: cargo clippy -- -D warnings
@@ -155,3 +164,48 @@ commit-msg:
     ddl-commit-citation:
       run: ddl gates commit-citation {1}
     # ddl:managed:end (commit-msg)
+
+post-commit:
+  commands:
+    # ddl:managed:start (post-commit)
+    ddl-gate-guard:
+      run: |
+        set -u
+        gd="$(git rev-parse --absolute-git-dir 2>/dev/null)" || exit 0
+        marker="$gd/ddl/gate-run"
+        log="$gd/ddl/gate-warn.log"
+        head="$(git rev-parse HEAD 2>/dev/null)" || head="?"
+        prev="$(git rev-parse --verify --quiet 'HEAD@{1}' 2>/dev/null)" || prev=""
+        ts=""; mhead=""
+        if [ -f "$marker" ]; then
+          read -r ts mhead < "$marker" 2>/dev/null || true
+        fi
+        mode=""
+        if [ ! -f "$marker" ]; then
+          mode="gate marker ABSENT — the pre-commit chain did not run for this commit"
+        elif [ "$mhead" = "$prev" ] || { [ "$mhead" = "none" ] && [ "$(git rev-list --count HEAD 2>/dev/null || echo 0)" = "1" ]; }; then
+          exit 0
+        elif [ "$mhead" = "none" ]; then
+          mode="gate marker STALE — records no HEAD, but HEAD already has parents"
+        elif [ -z "$prev" ]; then
+          exit 0
+        else
+          mode="gate marker STALE — written for $mhead, but this commit's pre-commit HEAD was $prev"
+        fi
+        if git rev-parse --verify --quiet 'HEAD^2' >/dev/null 2>&1; then
+          mode="MERGE commit — git never runs pre-commit for merges (known bypass)"
+        fi
+        {
+          echo "ddl-gate-guard: GATE-FREE COMMIT — $mode."
+          echo "  Commit $head landed without the pre-commit gate chain running"
+          echo "  (silent lefthook skip, stale core.hooksPath, missing hook shim,"
+          echo "  LEFTHOOK=0, --no-verify, or a merge). Post-commit cannot undo the"
+          echo "  commit — advisory only: re-run the gates (or \`ddl doctor\`) and"
+          echo "  amend, or land a follow-up commit."
+          echo "  Logged to $log (surfaced by \`ddl doctor\`)."
+        } >&2
+        mkdir -p "$gd/ddl" 2>/dev/null || true
+        printf '%s ddl-gate-guard: %s (head=%s marker_ts=%s marker_head=%s)\n' \
+          "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$mode" "$head" "$ts" "$mhead" >>"$log" 2>/dev/null || true
+        exit 0
+    # ddl:managed:end (post-commit)

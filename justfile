@@ -106,5 +106,11 @@ spec-lint:
 # === CI Commands ===
 
 # Full CI pipeline (matches the CI workflow)
-ci: fmt-check lint test build-release spec-lint
+ci: fmt-check lint test build-release spec-lint standard-gate
+
+# Fleet standard gate (specodelic-kaji): enrolled in `ddl gates standard`.
+# Accepted gaps live in .ddl/standard.toml with an expiry; delete them as
+# they are fixed. Runs here and via the lefthook pre-push chain.
+standard-gate:
+    ddl gates standard
 

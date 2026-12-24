@@ -1,3 +1,17 @@
+[tools.pretender]
+description = "Multi-language structural code-quality checks"
+
+[tools.pretender.detector]
+type = "file"
+path = "pretender.toml"
+
+[tools.wai]
+description = "Workflow manager for AI-assisted development"
+
+[tools.wai.detector]
+type = "directory"
+path = ".wai"
+
 [tools.espectacular]
 description = "Spec-test correspondence enforcer"
 
@@ -12,23 +26,9 @@ description = "A program analysis tool for verifying compliance with laws and po
 type = "directory"
 path = ".vampiro"
 
-[tools.pretender]
-description = "Multi-language structural code-quality checks"
-
-[tools.pretender.detector]
-type = "file"
-path = "pretender.toml"
-
 [tools.testaruda]
 description = "Language-agnostic test selection engine"
 
 [tools.testaruda.detector]
 type = "file"
 path = "testaruda.toml"
-
-[tools.wai]
-description = "Workflow manager for AI-assisted development"
-
-[tools.wai.detector]
-type = "directory"
-path = ".wai"

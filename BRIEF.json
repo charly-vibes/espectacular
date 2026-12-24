@@ -1,12 +1,12 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.5.0",
+  "cli_version": "0.5.1",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-15",
-    "generated_at": "2026-12-15T18:47:03.633179434Z",
+    "as_of": "2026-12-24",
+    "generated_at": "2026-12-24T19:51:17.738186732Z",
     "sources": [
       {
         "name": "beads",
@@ -18,15 +18,15 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-15T18:46:53Z",
-        "staleness": "fresh",
+        "observed_at": "2026-12-15T19:49:52Z",
+        "staleness": "stale",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
         "observed_at": "2026-12-01T00:07:43Z",
-        "staleness": "fresh",
+        "staleness": "stale",
         "detail": null
       },
       {
@@ -57,33 +57,33 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "b8630c5829cd1af644d967b048f5892232fb3e76",
+        "committed_at": "2026-12-15T19:49:52Z",
+        "subject": "Merge pull request #70 from charly-vibes/feat/fleet-pass-0.15.0",
+        "outcome": null
+      },
+      {
+        "sha": "6d608a5e7bb68d864df5e6b1de403a906ecfaa42",
+        "committed_at": "2026-12-15T19:39:46Z",
+        "subject": "chore: micro-pass follow-up - add .wai symlink for released wai",
+        "outcome": null
+      },
+      {
+        "sha": "7c36c6ade10f9f4c7068aa35a5441dbd186d6de6",
+        "committed_at": "2026-12-15T19:38:00Z",
+        "subject": "chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink",
+        "outcome": null
+      },
+      {
+        "sha": "2ae97838168bd5e80f45f3ace424149fca313315",
+        "committed_at": "2026-12-15T18:47:03Z",
+        "subject": "chore(ddl): relocate tool state into .ddl/",
+        "outcome": null
+      },
+      {
         "sha": "5b1fbd8c6707ed1d1ee2f0900099d28bb024e6ac",
         "committed_at": "2026-12-15T18:46:53Z",
         "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
-        "outcome": null
-      },
-      {
-        "sha": "e53086747ea1c922de2c78e31afd043290c60ba5",
-        "committed_at": "2026-12-15T15:42:11Z",
-        "subject": "Merge pull request #69 from charly-vibes/feat/ddl-5f0m-env-rollout",
-        "outcome": null
-      },
-      {
-        "sha": "c4d87229c058fb4b9e025f21c8967677a6504689",
-        "committed_at": "2026-12-15T15:27:14Z",
-        "subject": "test: nest sync_cli fixture under the checkout so the spk shim resolves the repo lock",
-        "outcome": null
-      },
-      {
-        "sha": "410c150ce923223ec12f3f9a1dc4b06160f270af",
-        "committed_at": "2026-12-15T15:22:37Z",
-        "subject": "chore: bump the environment to ddl 0.14.3 (npm-channel bind fix)",
-        "outcome": null
-      },
-      {
-        "sha": "f791a839c7c5196461f293d0887c1ab094377f7b",
-        "committed_at": "2026-12-15T14:44:33Z",
-        "subject": "fix: install openspec from npm at the locked version (ddl 0.14.2 npm-channel bind is broken)",
         "outcome": null
       }
     ],
@@ -100,8 +100,8 @@
         "recent": 195
       }
     },
-    "head_sha": "5b1fbd8c6707ed1d1ee2f0900099d28bb024e6ac",
-    "source_hash": "288f29b1cecc4fa6d5a08023545269e7dd2d6473b58f2127f688e7c198af4a12",
+    "head_sha": "b8630c5829cd1af644d967b048f5892232fb3e76",
+    "source_hash": "11450a57f61941d6b595105a422dd4c681730ecd5e568552b75dd6ffc8cd5dc5",
     "warnings": [
       {
         "source": "beads",

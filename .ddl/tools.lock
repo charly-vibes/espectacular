@@ -65,7 +65,7 @@ source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.
 source = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4_windows_arm64.zip"
 
 [tools.ddl]
-version = "0.15.1"
+version = "0.15.2"
 
 [tools.dont]
 version = "0.2.2"
