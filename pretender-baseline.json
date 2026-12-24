@@ -1,8 +1,7 @@
 {
   "schema_version": 1,
-  "adopted_at": "2026-12-24T19:54:58Z",
+  "adopted_at": "2026-12-24T20:08:45Z",
   "finding_ids": [
-    "tests/check_cli/main.rs::::mock_count",
-    "tests/check_cli/main.rs::::unwraps"
+    "tests/check_cli/testaruda.rs::::unwraps"
   ]
 }
