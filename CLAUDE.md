@@ -72,7 +72,7 @@ Read it at the start of your first session or when you need detailed guidance.
 Keep this managed block so `wai init` can refresh the instructions.
 
 
-<!-- provenance: generator=wai version=0.13.0 source=WAI sha=a0fa2c64 -->
+<!-- provenance: generator=wai version=0.13.0 source=WAI sha=a2ad1279 -->
 <!-- WAI:END -->
 
 <!-- WAI:REFLECT:REF:START -->

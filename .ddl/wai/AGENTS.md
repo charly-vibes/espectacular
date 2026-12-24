@@ -36,7 +36,7 @@ Key distinction:
    - **implement** → write code, guided by research/plans
    - **review** → validate against plans
    - **archive** → wrap up
-6. Read existing artifacts with `wai search "<topic>"` before starting new work.
+5. Read existing artifacts with `wai search "<topic>"` before starting new work.
 
 ## Capturing Work
 
@@ -53,31 +53,17 @@ Use `--project <name>` if multiple projects exist. Otherwise wai picks the first
 
 Phases are a guide, not a gate. Use `wai phase show` / `wai phase next`.
 
-## Tracking Work Across Tools
-
-When beads and openspec are both active, keep them in sync:
-- When creating a beads ticket for an openspec task, include the task
-  reference in the description (format: `<change-id>:<phase>.<task>`,
-  e.g. `add-why-command:7.1`)
-- When closing a beads ticket linked to a task, also check the box
-  (`[x]`) in the change's `tasks.md`
-
 ## Ending a Session
 
 Before saying "done", run this checklist:
 
 ```
 [ ] wai handoff create <project>   # capture context for next session
-[ ] bd close <id>                  # close completed issues; also close parent epic if last sub-task
 [ ] openspec tasks.md — mark completed tasks [x]
 [ ] openspec list — archive any ✓ Complete changes (`openspec archive <id> --yes`)
 [ ] wai reflect                    # update CLAUDE.md with project patterns (every ~5 sessions)
 [ ] git add <files> && git commit  # commit code + handoff
 ```
-
-If beads needs any extra follow-up beyond `bd close`, run `bd` and use the
-commands your installed version offers. Do not assume a hard-coded sync
-subcommand.
 
 ### Autonomous Loop
 
@@ -130,15 +116,6 @@ wai doctor                    # Workspace health
 wai pipeline list             # List pipelines
 wai pipeline start <n> --topic=<t>  # Start a run; set WAI_PIPELINE_RUN=<id>
 wai pipeline next             # Advance to next step
-```
-
-### beads (CLI: `bd`)
-```bash
-bd ready                     # Available work
-bd show <id>                 # Issue details
-bd create --title="..."      # New issue
-bd update <id> --status=in_progress
-bd close <id>                # Complete work
 ```
 
 ### openspec

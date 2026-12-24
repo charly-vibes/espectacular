@@ -1,0 +1,28 @@
+# Accepted gaps against the fleet standard (`ddl gates standard`).
+# A gap not listed here fails the gate; so does an entry past `until` or
+# one whose gap is fixed. Delete entries as you fix them.
+
+[[accept]]
+check = "ddl.repo.bd-hooks"
+reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
+until = "2027-01-31"
+
+[[accept]]
+check = "ddl.repo.blocks"
+reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
+until = "2027-01-31"
+
+[[accept]]
+check = "ddl.repo.ddl-ignore"
+reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
+until = "2027-01-31"
+
+[[accept]]
+check = "ddl.repo.readme-frontdoor"
+reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
+until = "2027-01-31"
+
+[[accept]]
+check = "ddl.repo.root-clean"
+reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
+until = "2027-01-31"

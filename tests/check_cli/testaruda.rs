@@ -220,10 +220,23 @@ fn ah_check_testaruda_refinement_prunes_unaffected_bindings() {
     let output: Value = serde_json::from_slice(&assert.get_output().stdout).unwrap();
     assert_schema_valid(&output);
     let data = data_from_envelope(&output);
-    assert_eq!(
-        data["selection"]["testaruda"]["pruned"], 1,
-        "other_thing binding must be pruned by testaruda refinement"
-    );
+    if data["selection"]["testaruda"]["pruned"] != 1 {
+        // Diagnostic (espectacular-gh6): print the raw layer-2 selection so
+        // a CI-only pruning regression names itself instead of failing as a
+        // bare count mismatch.
+        let raw = std::process::Command::new("testaruda")
+            .args(["select", "--agent", "--files", "src/parser.rs", "-q"])
+            .current_dir(repo)
+            .output()
+            .expect("diagnostic testaruda select failed");
+        panic!(
+            "other_thing binding must be pruned by testaruda refinement (got {:?}); \
+             raw `testaruda select` stdout: {}\nstderr: {}",
+            data["selection"]["testaruda"],
+            String::from_utf8_lossy(&raw.stdout),
+            String::from_utf8_lossy(&raw.stderr),
+        );
+    }
     assert_eq!(
         data["summary"]["passed"], 1,
         "only the parses_input contract ran"

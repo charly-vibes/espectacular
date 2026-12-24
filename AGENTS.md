@@ -177,7 +177,7 @@ Read it at the start of your first session or when you need detailed guidance.
 Keep this managed block so `wai init` can refresh the instructions.
 
 
-<!-- provenance: generator=wai version=0.13.0 source=WAI sha=a0fa2c64 -->
+<!-- provenance: generator=wai version=0.13.0 source=WAI sha=a2ad1279 -->
 <!-- WAI:END -->
 
 ## Behavioral Constraints
@@ -355,9 +355,22 @@ Install with: `cargo install --git git@cv:charly-vibes/espectacular.git`
 
 - **Never use `git add -A`** — always stage specific files with explicit paths
 - **Per-ticket pipeline**: always follow `TDD → ro5u → fix → commit → next ticket`
-<!-- DDL:START -->
 
-## dulce-de-leche (ddl v0.8.0)
+
+## Test runner (DDL standard — recorded in DDL-85p, dulce-de-leche repo)
+
+- **TDD loop**: agents run `just test` (testaruda exec loop, working diff)
+  instead of `cargo test` directly — it selects the affected test set,
+  runs only those tests, and ingests results for future selection.
+  Tolerance contract: exit 0/10/20 green; NOT CALIBRATED with 0 actual
+  failures is a vacuous pass (tambor-cpd policy), with failures it
+  blocks. `just test-blast` previews the affected set without running
+  anything.
+- **Full suite**: `just test-full` is the plain cargo test run. The push
+  gate remains lefthook pre-push (testaruda select/exec + the other
+  gates); selection is for fast feedback, never a gate substitute.
+<!-- DDL:START -->
+## dulce-de-leche (ddl v0.15.2)
 
 Orchestrator for the charly-vibes tool ecosystem. Run `ddl init` to
 install and configure all tools. Run `ddl status` for a health overview.
@@ -372,21 +385,12 @@ Commands:
 - migrate  Migrate configs
 - scope    Show active .ddl/
 
-<!-- DDL:END -->
+## Beads storage semantics
 
-## Test runner (DDL standard — recorded in DDL-85p, dulce-de-leche repo)
-
-- **TDD loop**: agents run `just test` (testaruda exec loop, working diff)
-  instead of `cargo test` directly — it selects the affected test set,
-  runs only those tests, and ingests results for future selection.
-  Tolerance contract: exit 0/10/20 green; NOT CALIBRATED with 0 actual
-  failures is a vacuous pass (tambor-cpd policy), with failures it
-  blocks. `just test-blast` previews the affected set without running
-  anything.
-- **Full suite**: `just test-full` is the plain cargo test run. The push
-  gate remains lefthook pre-push (testaruda select/exec + the other
-  gates); selection is for fast feedback, never a gate substitute.
-<!-- SESSION-PROTOCOL:START -->
+- The live bd database is per-machine — it is never committed.
+- `.beads/issues.jsonl` is the committed export, an output of `bd export`.
+- Git is the sync mechanism: commit and pull/push the export like any
+  tracked file. There is no dolt remote and no `bd dolt push`/`bd dolt pull`.
 
 ## Session-close protocol (every harness, every session)
 
@@ -399,21 +403,21 @@ when the tracker and git reflect it. Close out with this ritual:
    before you commit).
 3. Close finished work with evidence: `bd close <id> -r "<what shipped,
    how verified>"`.
-4. Export the tracker (git is the sync mechanism; the global gitignore
-   excludes `.beads/`, hence the forced add):
-   `bd export -o .beads/issues.jsonl && git add -f .beads/issues.jsonl && git commit`
+4. Export the tracker (git is the sync mechanism; bd lives under
+   `.ddl/beads/`, which no global gitignore excludes):
+   `bd export -o .ddl/beads/issues.jsonl && git add .ddl/beads/issues.jsonl && git commit`
 5. `git pull --rebase` then `git push`. Work is NOT complete until the
    push succeeds; never say "ready to push when you are" — push.
 6. `wai close` so the next session can resume cleanly.
 
-<!-- SESSION-PROTOCOL:END -->
-<!-- BEADS-SEMANTICS:START -->
+## Guides
 
-## Beads storage semantics
+Read a guide when its trigger applies:
 
-- The live bd database is per-machine — it is never committed.
-- `.beads/issues.jsonl` is the committed export, an output of `bd export`.
-- Git is the sync mechanism: commit and pull/push the export like any
-  tracked file. There is no dolt remote and no `bd dolt push`/`bd dolt pull`.
+- Read when writing or validating behavioral scenarios and change bindings. — .ddl/agents/ah.md
+- Read before claiming a task is done or skipping verification. — .ddl/agents/dont.md
+- Read at session start for the project brief, focus, and parked items. — .ddl/agents/podras.md
+- Read when writing or refactoring a Markdown spec. — .ddl/agents/specodelic.md
+- Read before recalling or appending to the knowledge workspace. — .ddl/agents/turu.md
 
-<!-- BEADS-SEMANTICS:END -->
+<!-- DDL:END -->
