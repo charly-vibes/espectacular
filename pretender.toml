@@ -21,5 +21,10 @@ exclude = [
   "./.venv/**",
 ]
 
+# ddl's repo-enforcement check reads `[check].mode` (genesis convention);
+# pretender itself reads `[pretender]`. Both tables carry the same decision.
+[check]
+mode = "gate"
+
 [roles.test]
 paths = ["tests/**", "**/*_test.*", "spec/**"]
