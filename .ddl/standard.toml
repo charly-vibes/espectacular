@@ -26,3 +26,7 @@ until = "2027-01-31"
 check = "ddl.repo.root-clean"
 reason = "pre-existing gaps at enrollment (fleet rollout DDL-3jm9)"
 until = "2027-01-31"
+[[accept]]
+check = "ddl.repo.enforcement"
+reason = "crystal/fluid core/features split not yet adopted in this repo (single-module layout); tracked for adoption when the module count warrants it"
+until = "2027-01-31"
