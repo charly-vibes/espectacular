@@ -7,6 +7,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [0.14.0] — 2026-12-29
+
+### Added
+
+- **`ah agents-doc`**: prints the static version-locked agent guide
+  (trigger line + always-on rules + playbook pointers) per the fleet's
+  agents-doc contract (genesis-ucv8) — `ddl agents sync` captures it into
+  `.ddl/agents/ah.md` and re-homes the ah root block onto its `always`
+  section.
+
 ## [0.13.0] — 2026-11-30
 
 ### Added

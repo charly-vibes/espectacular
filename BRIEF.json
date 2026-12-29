@@ -1,12 +1,12 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.5.1",
+  "cli_version": "0.5.0",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-24",
-    "generated_at": "2026-12-24T19:51:17.738186732Z",
+    "as_of": "2026-12-29",
+    "generated_at": "2026-12-29T21:18:38.721502888Z",
     "sources": [
       {
         "name": "beads",
@@ -18,8 +18,8 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-15T19:49:52Z",
-        "staleness": "stale",
+        "observed_at": "2026-12-29T19:44:43Z",
+        "staleness": "fresh",
         "detail": null
       },
       {
@@ -57,33 +57,33 @@
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "b8630c5829cd1af644d967b048f5892232fb3e76",
-        "committed_at": "2026-12-15T19:49:52Z",
-        "subject": "Merge pull request #70 from charly-vibes/feat/fleet-pass-0.15.0",
+        "sha": "abc3b2ca5304b31b781cb84ab9900a3935371bed",
+        "committed_at": "2026-12-29T19:44:43Z",
+        "subject": "chore(ddl): waive repo.enforcement until the crystal/fluid split is adopted",
         "outcome": null
       },
       {
-        "sha": "6d608a5e7bb68d864df5e6b1de403a906ecfaa42",
-        "committed_at": "2026-12-15T19:39:46Z",
-        "subject": "chore: micro-pass follow-up - add .wai symlink for released wai",
+        "sha": "f806a4b170fe7b0dda0d7e7517d8425932e6a476",
+        "committed_at": "2026-12-29T19:43:24Z",
+        "subject": "fix(pretender): declare [check] table so ddl repo-enforcement sees gate mode",
         "outcome": null
       },
       {
-        "sha": "7c36c6ade10f9f4c7068aa35a5441dbd186d6de6",
-        "committed_at": "2026-12-15T19:38:00Z",
-        "subject": "chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink",
+        "sha": "b534298ecb5996c2532c2dce88f47eb5e2281f8d",
+        "committed_at": "2026-12-29T19:38:44Z",
+        "subject": "feat: agents-doc command (genesis-ucv8)",
         "outcome": null
       },
       {
-        "sha": "2ae97838168bd5e80f45f3ace424149fca313315",
-        "committed_at": "2026-12-15T18:47:03Z",
-        "subject": "chore(ddl): relocate tool state into .ddl/",
+        "sha": "281de4e3b084e654745d314cd060bc06a823e143",
+        "committed_at": "2026-12-24T20:23:44Z",
+        "subject": "beads: close espectacular-gh6",
         "outcome": null
       },
       {
-        "sha": "5b1fbd8c6707ed1d1ee2f0900099d28bb024e6ac",
-        "committed_at": "2026-12-15T18:46:53Z",
-        "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
+        "sha": "d938d10e1d4edfc6e0b36886b0bbd89a58170cba",
+        "committed_at": "2026-12-24T20:23:09Z",
+        "subject": "Merge pull request #71 from charly-vibes/feat/standard-gate-enroll",
         "outcome": null
       }
     ],
@@ -100,8 +100,8 @@
         "recent": 195
       }
     },
-    "head_sha": "b8630c5829cd1af644d967b048f5892232fb3e76",
-    "source_hash": "11450a57f61941d6b595105a422dd4c681730ecd5e568552b75dd6ffc8cd5dc5",
+    "head_sha": "abc3b2ca5304b31b781cb84ab9900a3935371bed",
+    "source_hash": "a5a7305a0d29ddd9c451c6a6317e46a1c74e4b7ca9256f3df38cceef8f28d20f",
     "warnings": [
       {
         "source": "beads",
