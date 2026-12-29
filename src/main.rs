@@ -5,6 +5,7 @@
 //! a 437-line match with cyclomatic 41).
 
 mod adapters;
+mod agents_doc;
 mod archetypes;
 mod archive;
 mod batching;
@@ -94,6 +95,7 @@ fn run_small(cmd: Command, json: bool) -> anyhow::Result<()> {
         Command::Type { name } => cmd_misc::run_type_command(name),
         Command::Explain { topic, list } => cmd_misc::run_explain_command(topic, list, json),
         Command::Signals => cmd_misc::run_signals_command(),
+        Command::AgentsDoc => cmd_misc::run_agents_doc_command(),
         Command::Completions { shell } => cmd_misc::run_completions_command(shell),
         Command::Upgrade => cmd_misc::run_upgrade_command(),
         Command::Scenario { command } => cmd_misc::run_scenario_command(command),

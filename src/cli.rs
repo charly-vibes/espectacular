@@ -103,6 +103,8 @@ pub enum Command {
         /// Shell to generate completions for (bash, zsh, fish, powershell, elvish)
         shell: clap_complete::Shell,
     },
+    /// Print the static agent guide for `ddl agents sync`
+    AgentsDoc,
     /// File an issue against the upstream repo via gh
     Feedback {
         kind: String,
@@ -149,6 +151,7 @@ pub const AH_COMMANDS: &[&str] = &[
     "scenario",
     "signals",
     "sync",
+    "agents-doc",
     "completions",
     "feedback",
 ];

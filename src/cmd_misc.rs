@@ -223,6 +223,17 @@ pub fn run_signals_command() -> anyhow::Result<()> {
     Ok(())
 }
 
+/// `ah agents-doc` — print the static agent guide to stdout.
+///
+/// The guide is static (`crate::agents_doc::GUIDE`): `ddl agents sync`
+/// captures it per ah version and copies the `<!-- always -->` section
+/// verbatim into the root agent block. Pure stdout; never reads or writes
+/// files.
+pub fn run_agents_doc_command() -> anyhow::Result<()> {
+    print!("{}", crate::agents_doc::GUIDE);
+    Ok(())
+}
+
 /// `ah sync [--check]` — write property-derived contracts from lint-clean Properties rows.
 pub fn run_sync_command(check: bool, json: bool) -> anyhow::Result<()> {
     let project_root = std::env::current_dir()?;
